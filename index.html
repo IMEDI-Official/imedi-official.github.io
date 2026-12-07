@@ -17,6 +17,10 @@
     .brand { font-weight:900; letter-spacing:.22em; color:var(--gold2); font-size:1.15rem; }
     nav { display:flex; gap:24px; color:var(--muted); font-size:.95rem; }
     nav a:hover { color:var(--gold2); }
+    .language-switch { display:flex; align-items:center; gap:6px; margin-left:auto; }
+    .language-switch button { cursor:pointer; border:1px solid #d6a63a66; border-radius:999px; padding:7px 11px; color:var(--muted); background:#21190c88; font:inherit; font-size:.82rem; }
+    .language-switch button[aria-pressed="true"] { color:#1b1304; background:linear-gradient(120deg,#f7d66c,#bd7c16); border-color:transparent; font-weight:800; }
+    @media(max-width:760px) { .language-switch { margin-left:0; } }
     .hero { min-height:78vh; display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:34px; padding:45px 0 70px; }
     .eyebrow { color:var(--gold); letter-spacing:.22em; text-transform:uppercase; font-size:.78rem; font-weight:700; }
     h1 { font-size:clamp(3rem,8vw,6.6rem); line-height:.98; margin:14px 0 18px; letter-spacing:.08em; color:var(--gold2); text-shadow:0 0 35px #d9952738; }
@@ -46,6 +50,10 @@
     <nav aria-label="Основная навигация">
       <a href="#about">О проекте</a><a href="#token">Токен</a><a href="#vision">Наше видение</a>
     </nav>
+    <div class="language-switch" role="group" aria-label="Выбор языка">
+      <button type="button" data-lang="ru" aria-pressed="true">Русский</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+    </div>
   </header>
 
   <main>
@@ -100,5 +108,67 @@
       <p>Информационная страница проекта. Криптоактивы связаны с риском; этот сайт не является обещанием доходности или инвестиционной рекомендацией.</p>
     </div>
   </footer>
+
+<script>
+(() => {
+  const translations = {
+    "Основная навигация": "Main navigation",
+    "О проекте": "About",
+    "Токен": "Token",
+    "Наше видение": "Our vision",
+    "Выбор языка": "Language selection",
+    "Цифровой проект": "Digital project",
+    "Надежда, единство и стремление к безопасному будущему. IMEDI — проект, который объединяет людей вокруг идеи доверия, развития и новых цифровых возможностей.": "Hope, unity, and a commitment to a safer future. IMEDI is a project that brings people together around trust, progress, and new digital opportunities.",
+    "Узнать о проекте": "Discover the project",
+    "Параметры токена": "Token details",
+    "Идея IMEDI": "The idea behind IMEDI",
+    "Надежда. Единство. Будущее.": "Hope. Unity. Future.",
+    "IMEDI задуман как цифровой проект с понятными правилами выпуска токена и долгосрочным видением. Его символика отражает стремление к сотрудничеству, устойчивому развитию и более безопасному будущему.": "IMEDI is envisioned as a digital project with clear token issuance rules and a long-term vision. Its symbolism reflects a commitment to cooperation, sustainable development, and a safer future.",
+    "Токеномика": "Tokenomics",
+    "Прозрачные параметры": "Transparent parameters",
+    "Заявленные параметры токена IMEDI:": "The stated parameters of the IMEDI token:",
+    "Максимальное предложение": "Maximum supply",
+    "токенов — фиксированный выпуск": "tokens — fixed supply",
+    "Дополнительный выпуск": "Additional issuance",
+    "Нет": "No",
+    "после первоначального выпуска новые токены не создаются": "no new tokens will be created after the initial issuance",
+    "Сжигание": "Burning",
+    "держатель может уничтожить принадлежащие ему токены; сожжённые токены не восстанавливаются": "holders can burn tokens they own; burned tokens cannot be recovered",
+    "Важно: информация на этой странице описывает запланированные параметры проекта. Адрес контракта, сеть, аудит и фактическое состояние токена следует добавить после развёртывания и проверки смарт-контракта.": "Important: this page describes the project's planned parameters. The contract address, network, audit, and actual token status should be added after the smart contract has been deployed and verified.",
+    "Будущее строится вместе": "Building the future together",
+    "Мы верим в силу единства, открытых технологий и ответственного развития. IMEDI — это идея надежды и движения вперёд, где безопасность, прозрачность и уважение к сообществу имеют значение.": "We believe in the power of unity, open technology, and responsible development. IMEDI represents hope and progress, with an emphasis on security, transparency, and respect for the community.",
+    "Информационная страница проекта. Криптоактивы связаны с риском; этот сайт не является обещанием доходности или инвестиционной рекомендацией.": "This is an informational project page. Crypto assets involve risk; this website does not promise returns or provide investment advice."
+  };
+  const originals = new Map();
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    const value = node.nodeValue.trim();
+    if (translations[value]) originals.set(node, node.nodeValue);
+  }
+  const langButtons = document.querySelectorAll('[data-lang]');
+  function setLanguage(lang) {
+    originals.forEach((original, node) => {
+      const key = original.trim();
+      node.nodeValue = lang === 'en' ? original.replace(key, translations[key]) : original;
+    });
+    document.documentElement.lang = lang;
+    document.querySelector('nav').setAttribute('aria-label', lang === 'en' ? 'Main navigation' : 'Основная навигация');
+    document.querySelector('.language-switch').setAttribute('aria-label', lang === 'en' ? 'Language selection' : 'Выбор языка');
+    document.title = lang === 'en' ? 'IMEDI — Hope • Unity • Future' : 'IMEDI — Hope • Unity • Future';
+    const meta = document.querySelector('meta[name="description"]');
+    meta.content = lang === 'en'
+      ? 'IMEDI — hope, unity, and the future. A digital token with a limited supply of 10,000,000 coins and a burn function.'
+      : 'IMEDI — надежда, единство и будущее. Цифровой токен с ограниченной эмиссией 10 000 000 монет и функцией сжигания.';
+    langButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === lang)));
+    try { localStorage.setItem('imedi-language', lang); } catch (_) {}
+  }
+  langButtons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
+  let saved = 'ru';
+  try { saved = localStorage.getItem('imedi-language') || 'ru'; } catch (_) {}
+  setLanguage(saved === 'en' ? 'en' : 'ru');
+})();
+</script>
+
 </body>
 </html>
