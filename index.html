@@ -197,6 +197,49 @@
     .news-panel p { color: #e3dac8; margin: 12px 0 0; }
     .news-panel p:last-child { color: var(--muted); }
 
+    .burn-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .burn-card { position: relative; overflow: hidden; }
+    .burn-card.primary {
+      border-color: #e0b84c99;
+      background: radial-gradient(ellipse at 50% 0%, #5b3b0d88, transparent 70%), linear-gradient(145deg, #261b09, #0c0b09ed);
+    }
+    .burn-amount {
+      color: var(--gold2);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      font-weight: 900;
+      overflow-wrap: anywhere;
+      margin: 8px 0 10px;
+      text-shadow: 0 0 24px #d9952730;
+    }
+    .burn-progress {
+      height: 11px;
+      margin-top: 18px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #ffffff16;
+      border: 1px solid #d6a63a33;
+    }
+    .burn-progress > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #a86e18, #ffdf79);
+      box-shadow: 0 0 14px #f8c94c66;
+      transition: width .45s ease;
+    }
+    .burn-status { margin-top: 18px; }
+    .burn-note { margin-top: 22px; }
+    @media (max-width: 760px) {
+      .burn-grid { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 900px) {
       .grid { grid-template-columns: repeat(2, 1fr); }
     }
@@ -223,6 +266,7 @@
       <a href="#token" data-i18n="Токен">Токен</a>
       <a href="#vision" data-i18n="Наше видение">Наше видение</a>
       <a href="#news" data-i18n="Новости">Новости</a>
+      <a href="#burn" data-i18n="Сжигание">Сжигание</a>
     </nav>
 
     <div class="language-switch" role="group" aria-label="Выбор языка">
@@ -273,6 +317,42 @@
             Мы будем делиться дальнейшими официальными новостями по мере их появления.
           </p>
         </article>
+      </div>
+    </section>
+
+    <section id="burn">
+      <div class="wrap">
+        <div class="eyebrow" data-i18n="Прозрачность токенов">Прозрачность токенов</div>
+        <h2 data-i18n="Статистика сжигания">Статистика сжигания</h2>
+        <p class="section-intro" data-i18n="Здесь отображается количество IMEDI, фактически сожжённых через смарт-контракт. Значения загружаются непосредственно из BNB Smart Chain.">Здесь отображается количество IMEDI, фактически сожжённых через смарт-контракт. Значения загружаются непосредственно из BNB Smart Chain.</p>
+
+        <div class="burn-grid">
+          <article class="panel burn-card primary">
+            <h3 data-i18n="Всего сожжено">Всего сожжено</h3>
+            <div class="burn-amount" id="burnedAmount" aria-live="polite">—</div>
+            <div class="small">IMEDI</div>
+            <div class="small" data-i18n="Токены, сожжённые через функцию Burn. Они навсегда выведены из общего предложения.">Токены, сожжённые через функцию Burn. Они навсегда выведены из общего предложения.</div>
+          </article>
+
+          <article class="panel burn-card">
+            <h3 data-i18n="Текущий общий выпуск">Текущий общий выпуск</h3>
+            <div class="stat" id="currentSupply" aria-live="polite">—</div>
+            <div class="small" data-i18n="Количество токенов, которое остаётся в общем предложении после сжигания.">Количество токенов, которое остаётся в общем предложении после сжигания.</div>
+          </article>
+
+          <article class="panel burn-card">
+            <h3 data-i18n="Доля сожжённых токенов">Доля сожжённых токенов</h3>
+            <div class="stat" id="burnedPercent" aria-live="polite">—</div>
+            <div class="small" data-i18n="Процент от первоначального выпуска 10 000 000 IMEDI.">Процент от первоначального выпуска 10 000 000 IMEDI.</div>
+            <div class="burn-progress" role="progressbar" aria-label="Burned token share" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="burnProgressTrack">
+              <span id="burnProgressBar"></span>
+            </div>
+          </article>
+        </div>
+
+        <p class="small burn-status" id="burnStatus" aria-live="polite">Загружаем данные из BNB Smart Chain…</p>
+        <div class="notice burn-note" data-i18n="Счётчик обновляется автоматически при открытии страницы и затем периодически. Если сеть временно недоступна, данные не подменяются нулём — попробуйте обновить страницу позже.">Счётчик обновляется автоматически при открытии страницы и затем периодически. Если сеть временно недоступна, данные не подменяются нулём — попробуйте обновить страницу позже.</div>
+        <a class="explorer-link" href="https://bscscan.com/token/0xcB93276a4b47E279C0aB9c5BcbCC468eAddC7E6d" target="_blank" rel="noopener noreferrer" data-i18n="Проверить данные токена на BscScan ↗">Проверить данные токена на BscScan ↗</a>
       </div>
     </section>
 
@@ -382,6 +462,18 @@
         "Токен": "Token",
         "Наше видение": "Our vision",
         "Новости": "News",
+        "Сжигание": "Burn",
+        "Прозрачность токенов": "Token transparency",
+        "Статистика сжигания": "Burn statistics",
+        "Здесь отображается количество IMEDI, фактически сожжённых через смарт-контракт. Значения загружаются непосредственно из BNB Smart Chain.": "This section shows the amount of IMEDI actually burned through the smart contract. Values are read directly from BNB Smart Chain.",
+        "Всего сожжено": "Total burned",
+        "Токены, сожжённые через функцию Burn. Они навсегда выведены из общего предложения.": "Tokens burned using the Burn function. They are permanently removed from the total supply.",
+        "Текущий общий выпуск": "Current total supply",
+        "Количество токенов, которое остаётся в общем предложении после сжигания.": "The number of tokens remaining in the total supply after burns.",
+        "Доля сожжённых токенов": "Share of tokens burned",
+        "Процент от первоначального выпуска 10 000 000 IMEDI.": "Percentage of the original 10,000,000 IMEDI supply.",
+        "Счётчик обновляется автоматически при открытии страницы и затем периодически. Если сеть временно недоступна, данные не подменяются нулём — попробуйте обновить страницу позже.": "The tracker updates automatically when the page loads and periodically afterward. If the network is temporarily unavailable, values are not replaced with zero; please try again later.",
+        "Проверить данные токена на BscScan ↗": "Verify token data on BscScan ↗",
         "Новости проекта": "Project news",
         "Заявка на листинг в LBank подана": "LBank listing application submitted",
         "Заявка принята к рассмотрению": "Application under review",
@@ -428,6 +520,120 @@
       const languageButtons = document.querySelectorAll("[data-lang]");
       const translatableElements = document.querySelectorAll("[data-i18n]");
 
+      const burnContractAddress = "0xcB93276a4b47E279C0aB9c5BcbCC468eAddC7E6d";
+      const initialSupply = 10000000n * (10n ** 18n);
+      const burnRpcEndpoints = [
+        "https://bsc-dataseed.bnbchain.org",
+        "https://bsc-dataseed-public.bnbchain.org",
+        "https://bsc-rpc.publicnode.com",
+        "https://bsc-dataseed.binance.org"
+      ];
+      let burnLoadState = "loading";
+      let burnLastUpdated = null;
+
+      function renderBurnStatus() {
+        const statusElement = document.getElementById("burnStatus");
+        if (!statusElement) return;
+        const english = document.documentElement.lang === "en";
+        if (burnLoadState === "loading") {
+          statusElement.textContent = english
+            ? "Loading live data from BNB Smart Chain…"
+            : "Загружаем данные из BNB Smart Chain…";
+        } else if (burnLoadState === "success") {
+          const time = burnLastUpdated ? burnLastUpdated.toLocaleTimeString(english ? "en-GB" : "ru-RU", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "";
+          statusElement.textContent = english
+            ? `Data received from BNB Smart Chain. Last updated: ${time}.`
+            : `Данные получены из BNB Smart Chain. Последнее обновление: ${time}.`;
+        } else {
+          statusElement.textContent = english
+            ? "Live blockchain data is temporarily unavailable. The values above are not estimates; please try again later."
+            : "Данные блокчейна временно недоступны. Значения выше не являются оценкой; попробуйте позже.";
+        }
+      }
+
+      function formatImedi(rawAmount, language) {
+        const unit = 10n ** 18n;
+        const whole = rawAmount / unit;
+        const fraction = (rawAmount % unit).toString().padStart(18, "0").slice(0, 6).replace(/0+$/, "");
+        const groupSeparator = language === "en" ? "," : " ";
+        const decimalSeparator = language === "en" ? "." : ",";
+        const wholeText = whole.toString().replace(/\B(?=(\d{3})+(?!\d))/g, groupSeparator);
+        return wholeText + (fraction ? decimalSeparator + fraction : "");
+      }
+
+      function formatPercent(value, language) {
+        return new Intl.NumberFormat(language === "en" ? "en-GB" : "ru-RU", {
+          minimumFractionDigits: 0, maximumFractionDigits: 4
+        }).format(value) + "%";
+      }
+
+      async function readTotalSupplyFromRpc(endpoint) {
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(() => controller.abort(), 9000);
+        try {
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              jsonrpc: "2.0", id: 1, method: "eth_call",
+              params: [{ to: burnContractAddress, data: "0x18160ddd" }, "latest"]
+            }),
+            signal: controller.signal
+          });
+          if (!response.ok) throw new Error(`RPC HTTP ${response.status}`);
+          const payload = await response.json();
+          if (payload.error || typeof payload.result !== "string" || !/^0x[0-9a-f]+$/i.test(payload.result)) {
+            throw new Error("Invalid totalSupply response");
+          }
+          return BigInt(payload.result);
+        } finally {
+          window.clearTimeout(timeoutId);
+        }
+      }
+
+      async function loadBurnStats() {
+        burnLoadState = "loading";
+        renderBurnStatus();
+        let currentSupply = null;
+        for (const endpoint of burnRpcEndpoints) {
+          try {
+            currentSupply = await readTotalSupplyFromRpc(endpoint);
+            break;
+          } catch (error) {
+            // Try the next public BNB Smart Chain RPC endpoint.
+          }
+        }
+
+        const burnedElement = document.getElementById("burnedAmount");
+        const supplyElement = document.getElementById("currentSupply");
+        const percentElement = document.getElementById("burnedPercent");
+        const progressBar = document.getElementById("burnProgressBar");
+        const progressTrack = document.getElementById("burnProgressTrack");
+
+        if (currentSupply === null || currentSupply > initialSupply) {
+          burnLoadState = "error";
+          if (burnedElement) burnedElement.textContent = "—";
+          if (supplyElement) supplyElement.textContent = "—";
+          if (percentElement) percentElement.textContent = "—";
+          if (progressBar) progressBar.style.width = "0%";
+          if (progressTrack) progressTrack.setAttribute("aria-valuenow", "0");
+          renderBurnStatus();
+          return;
+        }
+
+        const burned = initialSupply - currentSupply;
+        const language = document.documentElement.lang === "en" ? "en" : "ru";
+        const percent = Number(burned) / Number(initialSupply) * 100;
+        if (burnedElement) burnedElement.textContent = formatImedi(burned, language);
+        if (supplyElement) supplyElement.textContent = formatImedi(currentSupply, language);
+        if (percentElement) percentElement.textContent = formatPercent(percent, language);
+        if (progressBar) progressBar.style.width = `${Math.min(100, Math.max(0, percent))}%`;
+        if (progressTrack) progressTrack.setAttribute("aria-valuenow", percent.toFixed(4));
+        burnLoadState = "success";
+        burnLastUpdated = new Date();
+        renderBurnStatus();
+      }
+
       function setLanguage(language) {
         translatableElements.forEach((element) => {
           const russianText = element.getAttribute("data-i18n");
@@ -435,6 +641,7 @@
         });
 
         document.documentElement.lang = language;
+        renderBurnStatus();
         document.querySelector("nav").setAttribute("aria-label", language === "en" ? "Main navigation" : "Основная навигация");
         document.querySelector(".language-switch").setAttribute("aria-label", language === "en" ? "Language selection" : "Выбор языка");
         document.title = "IMEDI — Hope • Unity • Future";
@@ -458,6 +665,8 @@
       let savedLanguage = "ru";
       try { savedLanguage = localStorage.getItem("imedi-language") || "ru"; } catch (_) {}
       setLanguage(savedLanguage === "en" ? "en" : "ru");
+      loadBurnStats();
+      window.setInterval(loadBurnStats, 60000);
     })();
   </script>
 </body>
