@@ -180,6 +180,23 @@
     .contact-section h2 { font-size: 1.25rem; margin-bottom: 8px; }
     .contact-section a { color: var(--gold2); text-decoration: underline; text-underline-offset: 3px; }
 
+    .news-panel { max-width: 860px; padding: 28px; }
+    .news-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .news-status {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #d6a63a88;
+      border-radius: 999px;
+      padding: 5px 12px;
+      color: var(--gold2);
+      background: #d6a63a16;
+      font-size: .82rem;
+      font-weight: 750;
+    }
+    .news-date { color: var(--muted); font-size: .9rem; }
+    .news-panel p { color: #e3dac8; margin: 12px 0 0; }
+    .news-panel p:last-child { color: var(--muted); }
+
     @media (max-width: 900px) {
       .grid { grid-template-columns: repeat(2, 1fr); }
     }
@@ -205,6 +222,7 @@
       <a href="#about" data-i18n="О проекте">О проекте</a>
       <a href="#token" data-i18n="Токен">Токен</a>
       <a href="#vision" data-i18n="Наше видение">Наше видение</a>
+      <a href="#news" data-i18n="Новости">Новости</a>
     </nav>
 
     <div class="language-switch" role="group" aria-label="Выбор языка">
@@ -234,6 +252,29 @@
              loading="eager" fetchpriority="high">
       </div>
     </div>
+
+
+    <section id="news">
+      <div class="wrap">
+        <div class="eyebrow" data-i18n="Новости проекта">Новости проекта</div>
+        <h2 data-i18n="Заявка на листинг в LBank подана">Заявка на листинг в LBank подана</h2>
+        <article class="panel news-panel">
+          <div class="news-meta">
+            <span class="news-status" data-i18n="Заявка принята к рассмотрению">Заявка принята к рассмотрению</span>
+            <time class="news-date" datetime="2026-12-09" data-i18n="9 декабря 2026">9 декабря 2026</time>
+          </div>
+          <p data-i18n="Мы рады сообщить, что проект IMEDI успешно подал официальную заявку на листинг на криптовалютной бирже LBank.">
+            Мы рады сообщить, что проект IMEDI успешно подал официальную заявку на листинг на криптовалютной бирже LBank.
+          </p>
+          <p data-i18n="LBank подтвердил успешную отправку заявки. Сотрудники биржи рассмотрят её и сообщат о результате в течение 3–5 рабочих дней. Сейчас заявка находится на рассмотрении; листинг ещё не одобрен и не является гарантированным.">
+            LBank подтвердил успешную отправку заявки. Сотрудники биржи рассмотрят её и сообщат о результате в течение 3–5 рабочих дней. Сейчас заявка находится на рассмотрении; листинг ещё не одобрен и не является гарантированным.
+          </p>
+          <p data-i18n="Мы будем делиться дальнейшими официальными новостями по мере их появления.">
+            Мы будем делиться дальнейшими официальными новостями по мере их появления.
+          </p>
+        </article>
+      </div>
+    </section>
 
     <section id="about">
       <div class="wrap">
@@ -340,6 +381,14 @@
         "О проекте": "About",
         "Токен": "Token",
         "Наше видение": "Our vision",
+        "Новости": "News",
+        "Новости проекта": "Project news",
+        "Заявка на листинг в LBank подана": "LBank listing application submitted",
+        "Заявка принята к рассмотрению": "Application under review",
+        "9 декабря 2026": "9 December 2026",
+        "Мы рады сообщить, что проект IMEDI успешно подал официальную заявку на листинг на криптовалютной бирже LBank.": "We are pleased to announce that IMEDI has successfully submitted an official listing application to the LBank cryptocurrency exchange.",
+        "LBank подтвердил успешную отправку заявки. Сотрудники биржи рассмотрят её и сообщат о результате в течение 3–5 рабочих дней. Сейчас заявка находится на рассмотрении; листинг ещё не одобрен и не является гарантированным.": "LBank confirmed successful submission. The exchange team will review the application and provide a response within 3–5 business days. The application is currently under review; listing has not been approved and is not guaranteed.",
+        "Мы будем делиться дальнейшими официальными новостями по мере их появления.": "We will share further official updates as they become available.",
         "Выбор языка": "Language selection",
         "Основная навигация": "Main navigation",
         "Русский": "Russian",
