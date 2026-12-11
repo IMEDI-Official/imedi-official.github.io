@@ -179,6 +179,9 @@
     .contact-section { margin-top: 26px; }
     .contact-section h2 { font-size: 1.25rem; margin-bottom: 8px; }
     .contact-section a { color: var(--gold2); text-decoration: underline; text-underline-offset: 3px; }
+    .contact-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+    .telegram-link { display: inline-flex; align-items: center; gap: 8px; }
+    .telegram-link svg { width: 19px; height: 19px; flex: 0 0 19px; fill: currentColor; }
 
     .news-panel { max-width: 860px; padding: 28px; }
     .news-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
@@ -450,7 +453,13 @@
       <div class="contact-section">
         <h2 data-i18n="Официальный контакт">Официальный контакт</h2>
         <p data-i18n="Для официальных запросов и информации о проекте:">Для официальных запросов и информации о проекте:</p>
-        <a href="mailto:dato2014@gmail.com">dato2014@gmail.com</a>
+        <div class="contact-links">
+          <a href="mailto:dato2014@gmail.com">dato2014@gmail.com</a>
+          <a class="telegram-link" href="https://t.me/imediofficial" target="_blank" rel="noopener noreferrer" aria-label="Telegram IMEDI">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.7 4.3 18.5 19.4c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.4 2.7c.9-.3 1.7.2 1.3 1.6Z"/></svg>
+            <span data-i18n="Telegram-канал">Telegram-канал</span>
+          </a>
+        </div>
       </div>
     </div>
   </footer>
@@ -514,7 +523,8 @@
         "Мы верим в силу единства, открытых технологий и ответственного развития. IMEDI — это идея надежды и движения вперёд, где безопасность, прозрачность и уважение к сообществу имеют значение.": "We believe in the power of unity, open technology, and responsible development. IMEDI represents hope and progress, with an emphasis on security, transparency, and respect for the community.",
         "Информационная страница проекта. Криптоактивы связаны с риском; этот сайт не является обещанием доходности или инвестиционной рекомендацией.": "This is an informational project page. Crypto assets involve risk; this website does not promise returns or provide investment advice.",
         "Официальный контакт": "Official contact",
-        "Для официальных запросов и информации о проекте:": "For official inquiries and project information:"
+        "Для официальных запросов и информации о проекте:": "For official inquiries and project information:",
+        "Telegram-канал": "Telegram channel"
       };
 
       const languageButtons = document.querySelectorAll("[data-lang]");
