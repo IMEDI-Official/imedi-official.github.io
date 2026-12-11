@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="IMEDI — надежда, единство и будущее. Токен с фиксированным выпуском 10 000 000 IMEDI и функцией сжигания.">
+  <meta name="description" content="IMEDI — hope, unity, and the future. A token with a fixed supply of 10,000,000 IMEDI and a burn function.">
   <meta name="theme-color" content="#090806">
   <title>IMEDI — Hope • Unity • Future</title>
   <style>
@@ -273,9 +273,10 @@
       <a href="#contacts" data-i18n="Контакты">Контакты</a>
     </nav>
 
-    <div class="language-switch" role="group" aria-label="Выбор языка">
-      <button type="button" data-lang="ru" aria-pressed="true">Русский</button>
-      <button type="button" data-lang="en" aria-pressed="false">English</button>
+    <div class="language-switch" role="group" aria-label="Language selection">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="ru" aria-pressed="false">Русский</button>
+      <button type="button" data-lang="zh" aria-pressed="false">中文</button>
     </div>
   </header>
 
@@ -550,6 +551,69 @@
         "Telegram-канал": "Telegram channel"
       };
 
+      const chineseTranslations = {
+        "О проекте": "关于项目",
+        "Токен": "代币",
+        "Наше видение": "我们的愿景",
+        "Новости": "新闻",
+        "Сжигание": "销毁",
+        "Контакты": "联系方式",
+        "Цифровой проект": "数字项目",
+        "Надежда, единство и стремление к безопасному будущему. IMEDI — проект, который объединяет людей вокруг идеи доверия, развития и новых цифровых возможностей.": "希望、团结，以及对安全未来的追求。IMEDI 是一个围绕信任、发展和全新数字机遇凝聚人们的数字项目。",
+        "Узнать о проекте": "了解项目",
+        "Параметры токена": "代币参数",
+        "Новости проекта": "项目新闻",
+        "Заявка на листинг в MEXC отправлена": "已提交 MEXC 上币申请",
+        "Заявка находится на рассмотрении": "申请正在审核中",
+        "11 декабря 2026": "2026年12月11日",
+        "Мы рады сообщить, что команда проекта IMEDI успешно отправила официальную заявку на листинг на криптовалютной бирже MEXC.": "我们很高兴地宣布，IMEDI 项目团队已成功向 MEXC 加密货币交易所提交正式上币申请。",
+        "MEXC подтвердил получение заявки и сообщил, что проект находится на рассмотрении. В случае одобрения с нами свяжется команда биржи по развитию бизнеса. На данный момент листинг ещё не одобрен и не гарантирован.": "MEXC 已确认收到申请，并告知该项目目前正在审核中。如获批准，交易所的商务拓展团队将与我们联系。目前，上币尚未获批，也不能保证一定获批。",
+        "Мы будем делиться дальнейшими официальными новостями по мере их появления.": "如有进一步官方消息，我们将及时与大家分享。",
+        "Заявка на листинг в LBank подана": "已提交 LBank 上币申请",
+        "Заявка принята к рассмотрению": "申请已进入审核流程",
+        "9 декабря 2026": "2026年12月9日",
+        "Мы рады сообщить, что проект IMEDI успешно подал официальную заявку на листинг на криптовалютной бирже LBank.": "我们很高兴地宣布，IMEDI 项目已成功向 LBank 加密货币交易所提交正式上币申请。",
+        "LBank подтвердил успешную отправку заявки. Сотрудники биржи рассмотрят её и сообщат о результате в течение 3–5 рабочих дней. Сейчас заявка находится на рассмотрении; листинг ещё не одобрен и не является гарантированным.": "LBank 已确认申请成功提交。交易所团队将审核该申请，并在 3–5 个工作日内告知结果。目前申请仍在审核中；上币尚未获批，也无法保证一定获批。",
+        "Прозрачность токенов": "代币透明度",
+        "Статистика сжигания": "销毁统计",
+        "Здесь отображается количество IMEDI, фактически сожжённых через смарт-контракт. Значения загружаются непосредственно из BNB Smart Chain.": "此处显示通过智能合约实际销毁的 IMEDI 数量。数据直接从 BNB Smart Chain 获取。",
+        "Всего сожжено": "累计销毁",
+        "Токены, сожжённые через функцию Burn. Они навсегда выведены из общего предложения.": "通过 Burn 功能销毁的代币。这些代币已永久从总供应量中移除。",
+        "Текущий общий выпуск": "当前总供应量",
+        "Количество токенов, которое остаётся в общем предложении после сжигания.": "销毁后仍保留在总供应量中的代币数量。",
+        "Доля сожжённых токенов": "已销毁代币占比",
+        "Процент от первоначального выпуска 10 000 000 IMEDI.": "占初始发行量 10,000,000 IMEDI 的百分比。",
+        "Счётчик обновляется автоматически при открытии страницы и затем периодически. Если сеть временно недоступна, данные не подменяются нулём — попробуйте обновить страницу позже.": "计数器会在页面打开时自动更新，并随后定期刷新。如果网络暂时不可用，数据不会被替换为零；请稍后刷新页面重试。",
+        "Проверить данные токена на BscScan ↗": "在 BscScan 上查看代币数据 ↗",
+        "Идея IMEDI": "IMEDI 的理念",
+        "Надежда. Единство. Будущее.": "希望。团结。未来。",
+        "IMEDI задуман как цифровой проект с понятными правилами выпуска токена и долгосрочным видением. Его символика отражает стремление к сотрудничеству, устойчивому развитию и более безопасному будущему.": "IMEDI 旨在成为一个具有清晰代币发行规则和长期愿景的数字项目。其象征意义体现了合作、可持续发展以及迈向更安全未来的追求。",
+        "Токеномика": "代币经济模型",
+        "Прозрачные параметры": "透明的参数",
+        "Технические параметры смарт-контракта IMEDI:": "IMEDI 智能合约的技术参数：",
+        "Максимальное предложение": "最大供应量",
+        "IMEDI — фиксированный первоначальный выпуск; дополнительное создание токенов не предусмотрено.": "IMEDI 采用固定的初始发行量；不支持额外增发代币。",
+        "Дополнительный выпуск": "额外发行",
+        "Нет": "无",
+        "В смарт-контракте отсутствует функция выпуска новых токенов (Mint).": "智能合约不包含铸造新代币（Mint）的功能。",
+        "Держатель может сжечь принадлежащие ему токены. Сожжённые токены не восстанавливаются.": "持有人可以销毁自己持有的代币。已销毁的代币无法恢复。",
+        "Административное управление": "管理权限",
+        "Отсутствует": "无",
+        "В контракте нет административной роли или функций для изменения параметров токена, заморозки кошельков либо обновления логики контракта.": "合约中没有管理角色，也没有用于更改代币参数、冻结钱包或升级合约逻辑的功能。",
+        "Комиссия за переводы": "转账手续费",
+        "Смарт-контракт не удерживает комиссию при переводах IMEDI между кошельками. Сетевые и торговые комиссии могут взиматься отдельно.": "智能合约不会对 IMEDI 钱包间转账收取手续费。网络费和交易费用可能另行收取。",
+        "Адрес смарт-контракта": "智能合约地址",
+        "Сеть: BNB Smart Chain (BEP-20)": "网络：BNB Smart Chain（BEP-20）",
+        "Открыть контракт на BscScan ↗": "在 BscScan 上查看合约 ↗",
+        "Перед взаимодействием с токеном всегда сверяйте адрес контракта. Страница на BscScan позволяет просмотреть данные блокчейна; сама по себе она не означает, что контракт прошёл независимый аудит безопасности. Сетевые комиссии BNB Chain и комиссии бирж или торговых пулов не являются комиссией смарт-контракта IMEDI.": "与代币交互前，请务必核对合约地址。BscScan 页面可用于查看区块链数据；但这本身并不代表该合约已通过独立安全审计。BNB Chain 网络费用以及交易所或流动性池费用均不属于 IMEDI 智能合约收取的费用。",
+        "Будущее строится вместе": "携手共建未来",
+        "Мы верим в силу единства, открытых технологий и ответственного развития. IMEDI — это идея надежды и движения вперёд, где безопасность, прозрачность и уважение к сообществу имеют значение.": "我们相信团结、开放技术和负责任发展的力量。IMEDI 代表希望与进步，并重视安全、透明以及对社区的尊重。",
+        "Информационная страница проекта. Криптоактивы связаны с риском; этот сайт не является обещанием доходности или инвестиционной рекомендацией.": "本页面用于介绍项目。加密资产存在风险；本网站不承诺收益，也不构成投资建议。",
+        "Официальный контакт": "官方联系方式",
+        "Для официальных запросов и информации о проекте:": "如需官方咨询或了解项目信息，请通过以下方式联系我们：",
+        "Telegram-канал": "Telegram 频道"
+};
+
       const languageButtons = document.querySelectorAll("[data-lang]");
       const translatableElements = document.querySelectorAll("[data-i18n]");
 
@@ -567,20 +631,29 @@
       function renderBurnStatus() {
         const statusElement = document.getElementById("burnStatus");
         if (!statusElement) return;
-        const english = document.documentElement.lang === "en";
+        const language = document.documentElement.lang;
+        const english = language === "en";
+        const chinese = language === "zh-CN";
         if (burnLoadState === "loading") {
-          statusElement.textContent = english
-            ? "Loading live data from BNB Smart Chain…"
-            : "Загружаем данные из BNB Smart Chain…";
+          statusElement.textContent = chinese
+            ? "正在从 BNB Smart Chain 加载实时数据…"
+            : english
+              ? "Loading live data from BNB Smart Chain…"
+              : "Загружаем данные из BNB Smart Chain…";
         } else if (burnLoadState === "success") {
-          const time = burnLastUpdated ? burnLastUpdated.toLocaleTimeString(english ? "en-GB" : "ru-RU", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "";
-          statusElement.textContent = english
-            ? `Data received from BNB Smart Chain. Last updated: ${time}.`
-            : `Данные получены из BNB Smart Chain. Последнее обновление: ${time}.`;
+          const locale = chinese ? "zh-CN" : english ? "en-GB" : "ru-RU";
+          const time = burnLastUpdated ? burnLastUpdated.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "";
+          statusElement.textContent = chinese
+            ? `数据已从 BNB Smart Chain 获取。最后更新时间：${time}。`
+            : english
+              ? `Data received from BNB Smart Chain. Last updated: ${time}.`
+              : `Данные получены из BNB Smart Chain. Последнее обновление: ${time}.`;
         } else {
-          statusElement.textContent = english
-            ? "Live blockchain data is temporarily unavailable. The values above are not estimates; please try again later."
-            : "Данные блокчейна временно недоступны. Значения выше не являются оценкой; попробуйте позже.";
+          statusElement.textContent = chinese
+            ? "区块链实时数据暂时不可用。上方数值并非估算值，请稍后重试。"
+            : english
+              ? "Live blockchain data is temporarily unavailable. The values above are not estimates; please try again later."
+              : "Данные блокчейна временно недоступны. Значения выше не являются оценкой; попробуйте позже.";
         }
       }
 
@@ -588,14 +661,16 @@
         const unit = 10n ** 18n;
         const whole = rawAmount / unit;
         const fraction = (rawAmount % unit).toString().padStart(18, "0").slice(0, 6).replace(/0+$/, "");
-        const groupSeparator = language === "en" ? "," : " ";
-        const decimalSeparator = language === "en" ? "." : ",";
+        const chinese = language === "zh-CN" || language === "zh";
+        const groupSeparator = language === "en" || chinese ? "," : " ";
+        const decimalSeparator = language === "ru" ? "," : ".";
         const wholeText = whole.toString().replace(/\B(?=(\d{3})+(?!\d))/g, groupSeparator);
         return wholeText + (fraction ? decimalSeparator + fraction : "");
       }
 
       function formatPercent(value, language) {
-        return new Intl.NumberFormat(language === "en" ? "en-GB" : "ru-RU", {
+        const locale = language === "en" ? "en-GB" : language === "zh-CN" || language === "zh" ? "zh-CN" : "ru-RU";
+        return new Intl.NumberFormat(locale, {
           minimumFractionDigits: 0, maximumFractionDigits: 4
         }).format(value) + "%";
       }
@@ -655,7 +730,7 @@
         }
 
         const burned = initialSupply - currentSupply;
-        const language = document.documentElement.lang === "en" ? "en" : "ru";
+        const language = document.documentElement.lang;
         const percent = Number(burned) / Number(initialSupply) * 100;
         if (burnedElement) burnedElement.textContent = formatImedi(burned, language);
         if (supplyElement) supplyElement.textContent = formatImedi(currentSupply, language);
@@ -668,36 +743,67 @@
       }
 
       function setLanguage(language) {
+        const supportedLanguages = ["en", "ru", "zh"];
+        if (!supportedLanguages.includes(language)) language = "en";
+        const pageLanguage = language === "zh" ? "zh-CN" : language;
+
         translatableElements.forEach((element) => {
           const russianText = element.getAttribute("data-i18n");
-          element.textContent = language === "en" ? (translations[russianText] || russianText) : russianText;
+          const translatedText = language === "en"
+            ? (translations[russianText] || russianText)
+            : language === "zh"
+              ? (chineseTranslations[russianText] || translations[russianText] || russianText)
+              : russianText;
+          element.textContent = translatedText;
         });
 
-        document.documentElement.lang = language;
+        document.documentElement.lang = pageLanguage;
         renderBurnStatus();
-        document.querySelector("nav").setAttribute("aria-label", language === "en" ? "Main navigation" : "Основная навигация");
-        document.querySelector(".language-switch").setAttribute("aria-label", language === "en" ? "Language selection" : "Выбор языка");
-        document.title = "IMEDI — Hope • Unity • Future";
+        document.querySelector("nav").setAttribute(
+          "aria-label",
+          language === "en" ? "Main navigation" : language === "zh" ? "主导航" : "Основная навигация"
+        );
+        document.querySelector(".language-switch").setAttribute(
+          "aria-label",
+          language === "en" ? "Language selection" : language === "zh" ? "语言选择" : "Выбор языка"
+        );
+        document.title = language === "zh"
+          ? "IMEDI — 希望 • 团结 • 未来"
+          : "IMEDI — Hope • Unity • Future";
 
         const description = document.querySelector('meta[name="description"]');
         description.content = language === "en"
           ? "IMEDI — hope, unity, and the future. A token with a fixed supply of 10,000,000 IMEDI and a burn function."
-          : "IMEDI — надежда, единство и будущее. Токен с фиксированным выпуском 10 000 000 IMEDI и функцией сжигания.";
+          : language === "zh"
+            ? "IMEDI——希望、团结与未来。总供应量固定为 10,000,000 IMEDI，并支持代币销毁。"
+            : "IMEDI — надежда, единство и будущее. Токен с фиксированным выпуском 10 000 000 IMEDI и функцией сжигания.";
+
+        const heroImage = document.querySelector(".hero-visual img");
+        if (heroImage) {
+          heroImage.alt = language === "zh"
+            ? "IMEDI 金色圆形硬币 — HOPE • UNITY • FUTURE"
+            : language === "en"
+              ? "Round gold IMEDI coin — HOPE • UNITY • FUTURE"
+              : "Круглая золотая монета IMEDI — HOPE • UNITY • FUTURE";
+        }
 
         languageButtons.forEach((button) => {
           button.setAttribute("aria-pressed", String(button.dataset.lang === language));
         });
 
-        try { localStorage.setItem("imedi-language", language); } catch (_) {}
+        try { localStorage.setItem("imedi-language-v2", language); } catch (_) {}
       }
 
       languageButtons.forEach((button) => {
         button.addEventListener("click", () => setLanguage(button.dataset.lang));
       });
 
-      let savedLanguage = "ru";
-      try { savedLanguage = localStorage.getItem("imedi-language") || "ru"; } catch (_) {}
-      setLanguage(savedLanguage === "en" ? "en" : "ru");
+      let savedLanguage = "en";
+      try {
+        const storedLanguage = localStorage.getItem("imedi-language-v2");
+        if (["en", "ru", "zh"].includes(storedLanguage)) savedLanguage = storedLanguage;
+      } catch (_) {}
+      setLanguage(savedLanguage);
       loadBurnStats();
       window.setInterval(loadBurnStats, 60000);
     })();
