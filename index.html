@@ -885,8 +885,12 @@
       }
 
       async function loadBurnStats() {
-        burnLoadState = "loading";
-        renderBurnStatus();
+        // Keep the last successful timestamp visible during background refreshes.
+        // Show the loading message only until the first successful blockchain read.
+        if (!burnLastUpdated) {
+          burnLoadState = "loading";
+          renderBurnStatus();
+        }
         let currentSupply = null;
         for (const endpoint of burnRpcEndpoints) {
           try {
