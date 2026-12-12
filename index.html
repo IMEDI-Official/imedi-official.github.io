@@ -820,8 +820,6 @@
         "https://bsc-dataseed.bnbchain.org",
         "https://bsc-dataseed-public.bnbchain.org",
         "https://bsc-rpc.publicnode.com",
-        "https://bnb.api.onfinality.io/public",
-        "https://api.blockvectra.com/v1/bsc_mainnet/public",
         "https://bsc-dataseed.binance.org"
       ];
       let burnLoadState = "loading";
@@ -848,20 +846,11 @@
               ? `Data received from BNB Smart Chain. Last updated: ${time}.`
               : `Данные получены из BNB Smart Chain. Последнее обновление: ${time}.`;
         } else {
-          const locale = chinese ? "zh-CN" : english ? "en-GB" : "ru-RU";
-          const time = burnLastUpdated ? burnLastUpdated.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "";
-          const date = burnLastUpdated ? burnLastUpdated.toLocaleDateString(locale) : "";
-          statusElement.textContent = burnLastUpdated
-            ? (chinese
-                ? `区块链连接暂时中断。显示最近一次成功获取的数据。最后更新：${date} ${time}。`
-                : english
-                  ? `Blockchain connection temporarily unavailable. Showing the last successfully fetched data. Last updated: ${date} ${time}.`
-                  : `Связь с блокчейном временно недоступна. Показаны последние успешно полученные данные. Последнее обновление: ${date} в ${time}.`)
-            : (chinese
-                ? "暂时无法连接区块链。显示初始发行参数：已销毁 0，供应量 10,000,000 IMEDI。"
-                : english
-                  ? "Could not connect to the blockchain. Showing initial supply figures: 0 burned, 10,000,000 IMEDI."
-                  : "Не удалось подключиться к блокчейну. Пока показаны исходные параметры: 0 сожжено, 10 000 000 IMEDI。");
+          statusElement.textContent = chinese
+            ? "区块链实时数据暂时不可用。上方数值并非估算值，请稍后重试。"
+            : english
+              ? "Live blockchain data is temporarily unavailable. The values above are not estimates; please try again later."
+              : "Данные блокчейна временно недоступны. Значения выше не являются оценкой; попробуйте позже.";
         }
       }
 
@@ -908,25 +897,16 @@
       }
 
       async function loadBurnStats() {
-        // Keep the last successful timestamp visible during background refreshes.
-        // Show the loading message only until the first successful blockchain read.
-        if (!burnLastUpdated) {
-          burnLoadState = "loading";
-          renderBurnStatus();
-        }
+        burnLoadState = "loading";
+        renderBurnStatus();
         let currentSupply = null;
-        try {
-          // Query public RPC endpoints in parallel so one slow server cannot
-          // keep the status stuck on "loading" while others are responsive.
-          currentSupply = await Promise.race([
-            Promise.any(burnRpcEndpoints.map((endpoint) => readTotalSupplyFromRpc(endpoint))),
-            new Promise((_, reject) => window.setTimeout(
-              () => reject(new Error("RPC overall timeout")),
-              12000
-            ))
-          ]);
-        } catch (error) {
-          // All public BNB Smart Chain RPC endpoints failed or timed out.
+        for (const endpoint of burnRpcEndpoints) {
+          try {
+            currentSupply = await readTotalSupplyFromRpc(endpoint);
+            break;
+          } catch (error) {
+            // Try the next public BNB Smart Chain RPC endpoint.
+          }
         }
 
         const burnedElement = document.getElementById("burnedAmount");
@@ -937,8 +917,9 @@
 
         if (currentSupply === null || currentSupply > initialSupply) {
           burnLoadState = "error";
-          // Keep the initial figures or the most recently fetched on-chain values.
-          // Do not replace them with dashes when all RPC endpoints are temporarily unavailable.
+          if (burnedElement) burnedElement.textContent = "—";
+          if (supplyElement) supplyElement.textContent = "—";
+          if (percentElement) percentElement.textContent = "—";
           if (progressBar) progressBar.style.width = "0%";
           if (progressTrack) progressTrack.setAttribute("aria-valuenow", "0");
           renderBurnStatus();
