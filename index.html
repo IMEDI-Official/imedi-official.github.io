@@ -364,20 +364,20 @@
         <div class="burn-grid">
           <article class="panel burn-card primary">
             <h3 data-i18n="Всего сожжено">Всего сожжено</h3>
-            <div class="burn-amount" id="burnedAmount" aria-live="polite">—</div>
+            <div class="burn-amount" id="burnedAmount" aria-live="polite">0</div>
             <div class="small">IMEDI</div>
             <div class="small" data-i18n="Токены, сожжённые через функцию Burn. Они навсегда выведены из общего предложения.">Токены, сожжённые через функцию Burn. Они навсегда выведены из общего предложения.</div>
           </article>
 
           <article class="panel burn-card">
             <h3 data-i18n="Текущий общий выпуск">Текущий общий выпуск</h3>
-            <div class="stat" id="currentSupply" aria-live="polite">—</div>
+            <div class="stat" id="currentSupply" aria-live="polite">10 000 000</div>
             <div class="small" data-i18n="Количество токенов, которое остаётся в общем предложении после сжигания.">Количество токенов, которое остаётся в общем предложении после сжигания.</div>
           </article>
 
           <article class="panel burn-card">
             <h3 data-i18n="Доля сожжённых токенов">Доля сожжённых токенов</h3>
-            <div class="stat" id="burnedPercent" aria-live="polite">—</div>
+            <div class="stat" id="burnedPercent" aria-live="polite">0%</div>
             <div class="small" data-i18n="Процент от первоначального выпуска 10 000 000 IMEDI.">Процент от первоначального выпуска 10 000 000 IMEDI.</div>
             <div class="burn-progress" role="progressbar" aria-label="Burned token share" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="burnProgressTrack">
               <span id="burnProgressBar"></span>
@@ -826,10 +826,10 @@
               : `Данные получены из BNB Smart Chain. Последнее обновление: ${time}.`;
         } else {
           statusElement.textContent = chinese
-            ? "区块链实时数据暂时不可用。上方数值并非估算值，请稍后重试。"
+            ? "暂时无法连接区块链。当前显示最近可用的数据；如果尚未成功加载实时数据，则显示初始发行参数：已销毁 0，供应量 10,000,000 IMEDI。"
             : english
-              ? "Live blockchain data is temporarily unavailable. The values above are not estimates; please try again later."
-              : "Данные блокчейна временно недоступны. Значения выше не являются оценкой; попробуйте позже.";
+              ? "Could not connect to the blockchain. The latest available values are shown; if no live data has loaded yet, the initial supply figures are shown: 0 burned, 10,000,000 IMEDI."
+              : "Не удалось подключиться к блокчейну. Показаны последние доступные значения; если данные ещё не загружались — исходные параметры выпуска: 0 сожжено, 10 000 000 IMEDI.";
         }
       }
 
@@ -896,9 +896,8 @@
 
         if (currentSupply === null || currentSupply > initialSupply) {
           burnLoadState = "error";
-          if (burnedElement) burnedElement.textContent = "—";
-          if (supplyElement) supplyElement.textContent = "—";
-          if (percentElement) percentElement.textContent = "—";
+          // Keep the initial figures or the most recently fetched on-chain values.
+          // Do not replace them with dashes when all RPC endpoints are temporarily unavailable.
           if (progressBar) progressBar.style.width = "0%";
           if (progressTrack) progressTrack.setAttribute("aria-valuenow", "0");
           renderBurnStatus();
