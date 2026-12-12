@@ -892,13 +892,14 @@
           renderBurnStatus();
         }
         let currentSupply = null;
-        for (const endpoint of burnRpcEndpoints) {
-          try {
-            currentSupply = await readTotalSupplyFromRpc(endpoint);
-            break;
-          } catch (error) {
-            // Try the next public BNB Smart Chain RPC endpoint.
-          }
+        try {
+          // Query public RPC endpoints in parallel so one slow server cannot
+          // keep the status stuck on "loading" while others are responsive.
+          currentSupply = await Promise.any(
+            burnRpcEndpoints.map((endpoint) => readTotalSupplyFromRpc(endpoint))
+          );
+        } catch (error) {
+          // All public BNB Smart Chain RPC endpoints failed or timed out.
         }
 
         const burnedElement = document.getElementById("burnedAmount");
