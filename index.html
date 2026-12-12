@@ -1001,8 +1001,9 @@
         if (["en", "ru", "zh"].includes(storedLanguage)) savedLanguage = storedLanguage;
       } catch (_) {}
 
-      // Original, softly synthesized IMEDI ambient theme. Playback starts only
-      // after the visitor presses the music button (browser autoplay policy).
+      // Original, softly synthesized IMEDI ambient theme.
+      // Try autoplay on page load; if the browser blocks sound, start on the
+      // visitor's first interaction with the page.
       const musicToggle = document.getElementById("musicToggle");
       let musicContext = null;
       let musicTimer = null;
@@ -1078,6 +1079,19 @@
         }
       }
       musicToggle.addEventListener("click", toggleImediMusic);
+
+      function startMusicAfterFirstInteraction(event) {
+        if (event && event.target && event.target.closest && event.target.closest("#musicToggle")) return;
+        if (musicEnabled) return;
+        document.removeEventListener("pointerdown", startMusicAfterFirstInteraction, true);
+        document.removeEventListener("keydown", startMusicAfterFirstInteraction, true);
+        toggleImediMusic();
+      }
+      document.addEventListener("pointerdown", startMusicAfterFirstInteraction, true);
+      document.addEventListener("keydown", startMusicAfterFirstInteraction, true);
+      // Browsers that permit autoplay will start the melody immediately.
+      // Otherwise the first click, tap, or key press starts it automatically.
+      toggleImediMusic();
 
       setLanguage(savedLanguage);
       loadBurnStats();
