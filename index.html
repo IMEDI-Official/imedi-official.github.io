@@ -841,7 +841,7 @@
               : "Загружаем данные из BNB Smart Chain…";
         } else if (burnLoadState === "success") {
           const locale = chinese ? "zh-CN" : english ? "en-GB" : "ru-RU";
-          const time = burnLastUpdated ? burnLastUpdated.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "";
+          const time = burnLastUpdated ? burnLastUpdated.toLocaleString(locale, { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "";
           statusElement.textContent = chinese
             ? `数据已从 BNB Smart Chain 获取。最后更新时间：${time}。`
             : english
@@ -908,25 +908,20 @@
       }
 
       async function loadBurnStats() {
-        // Keep the last successful timestamp visible during background refreshes.
-        // Show the loading message only until the first successful blockchain read.
+        // Keep the last successful figures and timestamp during background refreshes.
         if (!burnLastUpdated) {
           burnLoadState = "loading";
           renderBurnStatus();
         }
+
         let currentSupply = null;
-        try {
-          // Query public RPC endpoints in parallel so one slow server cannot
-          // keep the status stuck on "loading" while others are responsive.
-          currentSupply = await Promise.race([
-            Promise.any(burnRpcEndpoints.map((endpoint) => readTotalSupplyFromRpc(endpoint))),
-            new Promise((_, reject) => window.setTimeout(
-              () => reject(new Error("RPC overall timeout")),
-              12000
-            ))
-          ]);
-        } catch (error) {
-          // All public BNB Smart Chain RPC endpoints failed or timed out.
+        for (const endpoint of burnRpcEndpoints) {
+          try {
+            currentSupply = await readTotalSupplyFromRpc(endpoint);
+            break;
+          } catch (error) {
+            // Try the next public BNB Smart Chain RPC endpoint.
+          }
         }
 
         const burnedElement = document.getElementById("burnedAmount");
@@ -937,10 +932,9 @@
 
         if (currentSupply === null || currentSupply > initialSupply) {
           burnLoadState = "error";
-          // Keep the initial figures or the most recently fetched on-chain values.
-          // Do not replace them with dashes when all RPC endpoints are temporarily unavailable.
-          if (progressBar) progressBar.style.width = "0%";
-          if (progressTrack) progressTrack.setAttribute("aria-valuenow", "0");
+          // Preserve the last known on-chain figures; never replace them with dashes.
+          if (progressBar && !burnLastUpdated) progressBar.style.width = "0%";
+          if (progressTrack && !burnLastUpdated) progressTrack.setAttribute("aria-valuenow", "0");
           renderBurnStatus();
           return;
         }
@@ -1022,7 +1016,7 @@
 
       setLanguage(savedLanguage);
       loadBurnStats();
-      window.setInterval(loadBurnStats, 60000);
+      window.setInterval(loadBurnStats, 300000);
     })();
   </script>
 
