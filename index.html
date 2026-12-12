@@ -825,11 +825,20 @@
               ? `Data received from BNB Smart Chain. Last updated: ${time}.`
               : `Данные получены из BNB Smart Chain. Последнее обновление: ${time}.`;
         } else {
-          statusElement.textContent = chinese
-            ? "暂时无法连接区块链。当前显示最近可用的数据；如果尚未成功加载实时数据，则显示初始发行参数：已销毁 0，供应量 10,000,000 IMEDI。"
-            : english
-              ? "Could not connect to the blockchain. The latest available values are shown; if no live data has loaded yet, the initial supply figures are shown: 0 burned, 10,000,000 IMEDI."
-              : "Не удалось подключиться к блокчейну. Показаны последние доступные значения; если данные ещё не загружались — исходные параметры выпуска: 0 сожжено, 10 000 000 IMEDI.";
+          const locale = chinese ? "zh-CN" : english ? "en-GB" : "ru-RU";
+          const time = burnLastUpdated ? burnLastUpdated.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "";
+          const date = burnLastUpdated ? burnLastUpdated.toLocaleDateString(locale) : "";
+          statusElement.textContent = burnLastUpdated
+            ? (chinese
+                ? `区块链连接暂时中断。显示最近一次成功获取的数据。最后更新：${date} ${time}。`
+                : english
+                  ? `Blockchain connection temporarily unavailable. Showing the last successfully fetched data. Last updated: ${date} ${time}.`
+                  : `Связь с блокчейном временно недоступна. Показаны последние успешно полученные данные. Последнее обновление: ${date} в ${time}.`)
+            : (chinese
+                ? "暂时无法连接区块链。显示初始发行参数：已销毁 0，供应量 10,000,000 IMEDI。"
+                : english
+                  ? "Could not connect to the blockchain. Showing initial supply figures: 0 burned, 10,000,000 IMEDI."
+                  : "Не удалось подключиться к блокчейну. Пока показаны исходные параметры: 0 сожжено, 10 000 000 IMEDI。");
         }
       }
 
