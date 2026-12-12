@@ -1010,17 +1010,17 @@
         try { localStorage.setItem("imedi-language-v2", language); } catch (_) {}
       }
 
-      languageButtons.forEach((button) => {
-        button.addEventListener("click", () => setLanguage(button.dataset.lang));
+      // Expose the language setter and use delegated clicks for reliable switching.
+      window.setImediLanguage = setLanguage;
+      document.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-lang]");
+        if (!button) return;
+        event.preventDefault();
+        setLanguage(button.dataset.lang);
       });
 
-      let savedLanguage = "en";
-      try {
-        const storedLanguage = localStorage.getItem("imedi-language-v2");
-        if (["en", "ru", "zh"].includes(storedLanguage)) savedLanguage = storedLanguage;
-      } catch (_) {}
-
-      setLanguage(savedLanguage);
+      // English is the default language whenever the site is opened.
+      setLanguage("en");
       loadBurnStats();
       window.setInterval(loadBurnStats, 300000);
     })();
