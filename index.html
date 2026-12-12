@@ -259,7 +259,8 @@
       .contract-address { font-size: .82rem; }
     }
   
-    .security-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}.security-card{min-width:0;padding:24px;border:1px solid #d6a63a55;border-radius:20px;background:linear-gradient(145deg,var(--panel),#0c0b09ed)}.security-card h3{color:var(--gold);margin:0 0 10px}.security-score{color:var(--gold2);font-size:clamp(2rem,4vw,2.8rem);font-weight:850;margin:10px 0}.security-status{display:inline-block;padding:5px 11px;border:1px solid #d6a63a88;border-radius:999px;color:var(--gold2);font-size:.82rem;font-weight:750}.security-card ul{padding-left:20px;color:#e3dac8}.security-card li{margin:7px 0}.security-disclaimer{margin-top:22px;border-left:3px solid var(--gold);padding:12px 16px;color:#d7cdb9;background:#f3c34b0d}@media(max-width:760px){.security-grid{grid-template-columns:1fr}}
+    .security-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}.security-card{min-width:0;padding:24px;border:1px solid #d6a63a55;border-radius:20px;background:linear-gradient(145deg,var(--panel),#0c0b09ed)}.security-card h3{color:var(--gold);margin:0 0 10px}.security-results-intro{margin:18px 0 22px;padding:16px 18px;border:1px solid #d6a63a55;border-radius:14px;background:#f3c34b0d}.security-results-intro h3{margin:0 0 8px;color:var(--gold2)}.security-results-intro p{margin:0;color:#e3dac8}.security-good{display:inline-block;margin:4px 0 8px;padding:5px 11px;border:1px solid #55b98788;border-radius:999px;color:#75d6a2;font-size:.82rem;font-weight:800}.security-card .small{font-size:.9rem;color:#cfc4b0}
+.security-score{color:var(--gold2);font-size:clamp(2rem,4vw,2.8rem);font-weight:850;margin:10px 0}.security-status{display:inline-block;padding:5px 11px;border:1px solid #d6a63a88;border-radius:999px;color:var(--gold2);font-size:.82rem;font-weight:750}.security-card ul{padding-left:20px;color:#e3dac8}.security-card li{margin:7px 0}.security-disclaimer{margin-top:22px;border-left:3px solid var(--gold);padding:12px 16px;color:#d7cdb9;background:#f3c34b0d}@media(max-width:760px){.security-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -474,12 +475,18 @@
         <div class="eyebrow" data-i18n="Проверки безопасности">Проверки безопасности</div>
         <h2 data-i18n="Security — прозрачность и проверка">Security — прозрачность и проверка</h2>
         <p class="section-intro" data-i18n="Здесь опубликованы результаты автоматических проверок смарт-контракта IMEDI. Они помогают выявить типовые риски, но не заменяют независимый ручной аудит.">Здесь опубликованы результаты автоматических проверок смарт-контракта IMEDI. Они помогают выявить типовые риски, но не заменяют независимый ручной аудит.</p>
+        <div class="security-results-intro">
+          <h3 data-i18n="Результаты автоматических проверок">Результаты автоматических проверок</h3>
+          <p data-i18n="Оба автоматических сканирования показали благоприятные результаты. У каждого инструмента своя шкала оценки, поэтому числа нельзя сравнивать напрямую.">Оба автоматических сканирования показали благоприятные результаты. У каждого инструмента своя шкала оценки, поэтому числа нельзя сравнивать напрямую.</p>
+        </div>
         <div class="security-grid">
           <article class="security-card">
             <h3>SmartContract.us</h3>
             <span class="security-status" data-i18n="Автоматическое сканирование">Автоматическое сканирование</span>
             <div class="security-score">85/100</div>
-            <strong data-i18n="LOW RISK · Trust Score">LOW RISK · Trust Score</strong>
+            <span class="security-good" data-i18n="Хороший результат">Хороший результат</span>
+            <strong data-i18n="Trust Score · чем выше, тем лучше">Trust Score · чем выше, тем лучше</strong>
+            <p class="small" data-i18n="85/100 — благоприятная оценка Trust Score; более высокий балл означает лучший результат.">85/100 — благоприятная оценка Trust Score; более высокий балл означает лучший результат.</p>
             <p data-i18n="Сканер отметил 9 замечаний: 1 среднего уровня, 3 низкого уровня и 5 информационных. Критических замечаний в отчёте не указано.">Сканер отметил 9 замечаний: 1 среднего уровня, 3 низкого уровня и 5 информационных. Критических замечаний в отчёте не указано.</p>
             <ul>
               <li data-i18n="Средний уровень: вся первоначальная эмиссия находится на адресе деплоера.">Средний уровень: вся первоначальная эмиссия находится на адресе деплоера.</li>
@@ -492,7 +499,10 @@
             <h3>ETorn</h3>
             <span class="security-status" data-i18n="Автоматическое сканирование">Автоматическое сканирование</span>
             <div class="security-score">15/100</div>
-            <strong data-i18n="Low · Grade B · Risk Score">Low · Grade B · Risk Score</strong>
+            <span class="security-good" data-i18n="Низкий риск">Низкий риск</span>
+            <strong data-i18n="Risk Score · чем ниже, тем лучше">Risk Score · чем ниже, тем лучше</strong>
+            <p class="small" data-i18n="15/100 — низкий Risk Score; более низкий балл означает меньший выявленный риск.">15/100 — низкий Risk Score; более низкий балл означает меньший выявленный риск.</p>
+            <p class="small">Low · Grade B</p>
             <p data-i18n="Вердикт сканера: только незначительные замечания. Критических, высоких и средних проблем не обнаружено; отмечено 5 замечаний низкого/информационного уровня.">Вердикт сканера: только незначительные замечания. Критических, высоких и средних проблем не обнаружено; отмечено 5 замечаний низкого/информационного уровня.</p>
             <ul>
               <li data-i18n="Диапазон версии Solidity вместо точной фиксации.">Диапазон версии Solidity вместо точной фиксации.</li>
@@ -637,6 +647,15 @@
         "Неиспользуемые определения ошибок OpenZeppelin после flattening.": "Unused OpenZeppelin error definitions after flattening.",
         "Неиспользуемые вспомогательные функции OpenZeppelin после flattening.": "Unused OpenZeppelin helper functions after flattening."
 
+,
+        "Результаты автоматических проверок": "Automated security scan results",
+        "Оба автоматических сканирования показали благоприятные результаты. У каждого инструмента своя шкала оценки, поэтому числа нельзя сравнивать напрямую.": "Both automated scans produced favorable results. Each tool uses its own scoring scale, so the numbers should not be compared directly.",
+        "Хороший результат": "Good result",
+        "Низкий риск": "Low risk",
+        "Trust Score · чем выше, тем лучше": "Trust Score · higher is better",
+        "Risk Score · чем ниже, тем лучше": "Risk Score · lower is better",
+        "85/100 — благоприятная оценка Trust Score; более высокий балл означает лучший результат.": "85/100 is a favorable Trust Score; a higher score indicates a better result.",
+        "15/100 — низкий Risk Score; более низкий балл означает меньший выявленный риск.": "15/100 is a low Risk Score; a lower score indicates less detected risk."
       };
 
       const chineseTranslations = {
@@ -729,6 +748,15 @@
         "Low · Grade B · Risk Score": "低风险 · B 级 · 风险评分",
         "Неиспользуемые определения ошибок OpenZeppelin после flattening.": "合并源码后未使用的 OpenZeppelin 错误定义。",
         "Неиспользуемые вспомогательные функции OpenZeppelin после flattening.": "合并源码后未使用的 OpenZeppelin 辅助函数。"
+,
+        "Результаты автоматических проверок": "自动化安全扫描结果",
+        "Оба автоматических сканирования показали благоприятные результаты. У каждого инструмента своя шкала оценки, поэтому числа нельзя сравнивать напрямую.": "两项自动化扫描均显示出良好结果。每种工具使用不同的评分标准，因此这些数字不能直接比较。",
+        "Хороший результат": "结果良好",
+        "Низкий риск": "低风险",
+        "Trust Score · чем выше, тем лучше": "Trust Score · 分数越高越好",
+        "Risk Score · чем ниже, тем лучше": "Risk Score · 分数越低越好",
+        "85/100 — благоприятная оценка Trust Score; более высокий балл означает лучший результат.": "85/100 是良好的 Trust Score 评分；分数越高表示结果越好。",
+        "15/100 — низкий Risk Score; более низкий балл означает меньший выявленный риск.": "15/100 是较低的 Risk Score；分数越低表示检测到的风险越小。"
 
 };
 
