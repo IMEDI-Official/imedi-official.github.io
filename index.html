@@ -1001,102 +1001,91 @@
         if (["en", "ru", "zh"].includes(storedLanguage)) savedLanguage = storedLanguage;
       } catch (_) {}
 
-      // Original, softly synthesized IMEDI ambient theme.
-      // Try autoplay on page load; if the browser blocks sound, start on the
-      // visitor's first interaction with the page.
-      const musicToggle = document.getElementById("musicToggle");
-      let musicContext = null;
-      let musicTimer = null;
-      let musicStep = 0;
-      let musicEnabled = false;
-      const musicNotes = [
-        [659.25, 523.25, 783.99], [587.33, 493.88, 698.46],
-        [523.25, 440.00, 659.25], [493.88, 392.00, 587.33],
-        [523.25, 440.00, 659.25], [587.33, 493.88, 698.46],
-        [659.25, 523.25, 783.99], [783.99, 587.33, 880.00]
-      ];
-
-      function playSoftNote(frequency, startAt, duration, volume, wave) {
-        const oscillator = musicContext.createOscillator();
-        const gain = musicContext.createGain();
-        oscillator.type = wave || "sine";
-        oscillator.frequency.setValueAtTime(frequency, startAt);
-        gain.gain.setValueAtTime(0.0001, startAt);
-        gain.gain.exponentialRampToValueAtTime(volume, startAt + 0.16);
-        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
-        oscillator.connect(gain);
-        gain.connect(musicContext.destination);
-        oscillator.start(startAt);
-        oscillator.stop(startAt + duration + 0.03);
-      }
-
-      function scheduleMusicPhrase() {
-        if (!musicEnabled || !musicContext) return;
-        const now = musicContext.currentTime + 0.08;
-        const chord = musicNotes[musicStep % musicNotes.length];
-        chord.forEach((note, index) => {
-          playSoftNote(note, now + index * 0.22, 2.8, index === 0 ? 0.055 : 0.038, "sine");
-        });
-        const melody = [523.25, 659.25, 587.33, 783.99, 659.25, 587.33, 493.88, 523.25];
-        playSoftNote(melody[musicStep % melody.length], now + 0.42, 2.1, 0.075, "triangle");
-        musicStep++;
-      }
-
-      async function toggleImediMusic() {
-        if (musicEnabled) {
-          musicEnabled = false;
-          if (musicTimer) window.clearInterval(musicTimer);
-          musicTimer = null;
-          if (musicContext && musicContext.state !== "closed") await musicContext.suspend();
-          musicToggle.setAttribute("aria-pressed", "false");
-          musicToggle.setAttribute("aria-label", "Включить спокойную мелодию");
-          musicToggle.title = "Включить спокойную мелодию";
-          musicToggle.textContent = "♫";
-          musicToggle.style.background = "rgba(15, 23, 38, .9)";
-          musicToggle.style.color = "#e7d4a5";
-          musicToggle.style.boxShadow = "0 4px 18px rgba(0,0,0,.22)";
-          return;
-        }
-        try {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextClass) throw new Error("Web Audio is not supported");
-          if (!musicContext || musicContext.state === "closed") musicContext = new AudioContextClass();
-          await musicContext.resume();
-          musicEnabled = true;
-          scheduleMusicPhrase();
-          musicTimer = window.setInterval(scheduleMusicPhrase, 3200);
-          musicToggle.setAttribute("aria-pressed", "true");
-          musicToggle.setAttribute("aria-label", "Выключить спокойную мелодию");
-          musicToggle.title = "Мелодия IMEDI включена — нажмите, чтобы выключить";
-          musicToggle.textContent = "♫";
-          musicToggle.style.background = "linear-gradient(135deg, #f7d66c, #bd7c16)";
-          musicToggle.style.color = "#1b1304";
-          musicToggle.style.boxShadow = "0 0 22px rgba(248, 201, 76, .55)";
-        } catch (error) {
-          musicEnabled = false;
-          musicToggle.setAttribute("aria-pressed", "false");
-          musicToggle.title = "Звук недоступен в этом браузере";
-        }
-      }
-      musicToggle.addEventListener("click", toggleImediMusic);
-
-      function startMusicAfterFirstInteraction(event) {
-        if (event && event.target && event.target.closest && event.target.closest("#musicToggle")) return;
-        if (musicEnabled) return;
-        document.removeEventListener("pointerdown", startMusicAfterFirstInteraction, true);
-        document.removeEventListener("keydown", startMusicAfterFirstInteraction, true);
-        toggleImediMusic();
-      }
-      document.addEventListener("pointerdown", startMusicAfterFirstInteraction, true);
-      document.addEventListener("keydown", startMusicAfterFirstInteraction, true);
-      // Browsers that permit autoplay will start the melody immediately.
-      // Otherwise the first click, tap, or key press starts it automatically.
-      toggleImediMusic();
-
       setLanguage(savedLanguage);
       loadBurnStats();
       window.setInterval(loadBurnStats, 60000);
     })();
   </script>
+
+  <script>
+    // Independent IMEDI music controller, isolated from other page scripts.
+    (() => {
+      const button = document.getElementById("musicToggle");
+      if (!button) return;
+      let audio = null, timer = null, enabled = false, step = 0;
+      const chords = [
+        [659.25,523.25,783.99],[587.33,493.88,698.46],
+        [523.25,440.00,659.25],[493.88,392.00,587.33],
+        [523.25,440.00,659.25],[587.33,493.88,698.46],
+        [659.25,523.25,783.99],[783.99,587.33,880.00]
+      ];
+      const melody = [523.25,659.25,587.33,783.99,659.25,587.33,493.88,523.25];
+      function paint(on, title) {
+        button.setAttribute("aria-pressed", String(on));
+        button.setAttribute("aria-label", on ? "Выключить спокойную мелодию" : "Включить спокойную мелодию");
+        button.title = title || (on ? "Мелодия IMEDI включена — нажмите, чтобы выключить" : "Включить спокойную мелодию");
+        button.style.background = on ? "linear-gradient(135deg,#f7d66c,#bd7c16)" : "rgba(15,23,38,.9)";
+        button.style.color = on ? "#1b1304" : "#e7d4a5";
+        button.style.boxShadow = on ? "0 0 22px rgba(248,201,76,.55)" : "0 4px 18px rgba(0,0,0,.22)";
+      }
+      function playNote(freq, at, duration, volume, wave) {
+        const oscillator = audio.createOscillator(), gain = audio.createGain();
+        oscillator.type = wave;
+        oscillator.frequency.setValueAtTime(freq, at);
+        gain.gain.setValueAtTime(0.0001, at);
+        gain.gain.exponentialRampToValueAtTime(volume, at + 0.18);
+        gain.gain.exponentialRampToValueAtTime(0.0001, at + duration);
+        oscillator.connect(gain); gain.connect(audio.destination);
+        oscillator.start(at); oscillator.stop(at + duration + 0.04);
+      }
+      function phrase() {
+        if (!enabled || !audio || audio.state !== "running") return;
+        const at = audio.currentTime + 0.1;
+        chords[step % chords.length].forEach((freq,i) => playNote(freq,at+i*0.2,2.9,i===0?0.07:0.05,"sine"));
+        playNote(melody[step % melody.length],at+0.35,2.2,0.09,"triangle");
+        step++;
+      }
+      async function start() {
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (!Audio) throw new Error("Web Audio API недоступен");
+        if (!audio || audio.state === "closed") audio = new Audio();
+        await audio.resume();
+        if (audio.state !== "running") throw new Error("AudioContext не перешёл в running");
+        if (enabled) return;
+        enabled = true; phrase();
+        timer = window.setInterval(phrase,3200);
+        paint(true);
+      }
+      async function stop() {
+        enabled = false;
+        if (timer !== null) window.clearInterval(timer);
+        timer = null;
+        if (audio && audio.state !== "closed") await audio.suspend();
+        paint(false);
+      }
+      button.addEventListener("click", async () => {
+        try {
+          if (enabled) await stop(); else await start();
+        } catch (error) {
+          enabled = false;
+          if (timer !== null) window.clearInterval(timer);
+          timer = null;
+          paint(false,"Не удалось запустить звук. Нажмите ещё раз или проверьте настройки браузера.");
+          console.error("IMEDI music:",error);
+        }
+      });
+      function firstGesture(event) {
+        if (event && event.target && event.target.closest && event.target.closest("#musicToggle")) return;
+        if (enabled) return;
+        document.removeEventListener("pointerdown",firstGesture,true);
+        document.removeEventListener("keydown",firstGesture,true);
+        start().catch(error => { console.warn("IMEDI music:",error); paint(false,"Нажмите кнопку ♫, чтобы включить музыку"); });
+      }
+      document.addEventListener("pointerdown",firstGesture,true);
+      document.addEventListener("keydown",firstGesture,true);
+      start().catch(() => paint(false,"Нажмите кнопку ♫ или коснитесь страницы, чтобы включить музыку"));
+    })();
+  </script>
+
 </body>
 </html>
