@@ -895,9 +895,13 @@
         try {
           // Query public RPC endpoints in parallel so one slow server cannot
           // keep the status stuck on "loading" while others are responsive.
-          currentSupply = await Promise.any(
-            burnRpcEndpoints.map((endpoint) => readTotalSupplyFromRpc(endpoint))
-          );
+          currentSupply = await Promise.race([
+            Promise.any(burnRpcEndpoints.map((endpoint) => readTotalSupplyFromRpc(endpoint))),
+            new Promise((_, reject) => window.setTimeout(
+              () => reject(new Error("RPC overall timeout")),
+              12000
+            ))
+          ]);
         } catch (error) {
           // All public BNB Smart Chain RPC endpoints failed or timed out.
         }
