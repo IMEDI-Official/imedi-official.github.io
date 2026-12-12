@@ -1053,10 +1053,10 @@
         const now = musicContext.currentTime + 0.08;
         const chord = musicNotes[musicStep % musicNotes.length];
         chord.forEach((note, index) => {
-          playSoftNote(note, now + index * 0.22, 2.8, index === 0 ? 0.018 : 0.011, "sine");
+          playSoftNote(note, now + index * 0.22, 2.8, index === 0 ? 0.055 : 0.038, "sine");
         });
         const melody = [523.25, 659.25, 587.33, 783.99, 659.25, 587.33, 493.88, 523.25];
-        playSoftNote(melody[musicStep % melody.length], now + 0.42, 2.1, 0.026, "triangle");
+        playSoftNote(melody[musicStep % melody.length], now + 0.42, 2.1, 0.075, "triangle");
         musicStep++;
       }
 
@@ -1070,6 +1070,9 @@
           musicToggle.setAttribute("aria-label", "Включить спокойную мелодию");
           musicToggle.title = "Включить спокойную мелодию";
           musicToggle.textContent = "♫";
+          musicToggle.style.background = "rgba(15, 23, 38, .9)";
+          musicToggle.style.color = "#e7d4a5";
+          musicToggle.style.boxShadow = "0 4px 18px rgba(0,0,0,.22)";
           return;
         }
         try {
@@ -1082,8 +1085,11 @@
           musicTimer = window.setInterval(scheduleMusicPhrase, 3200);
           musicToggle.setAttribute("aria-pressed", "true");
           musicToggle.setAttribute("aria-label", "Выключить спокойную мелодию");
-          musicToggle.title = "Выключить спокойную мелодию";
+          musicToggle.title = "Мелодия IMEDI включена — нажмите, чтобы выключить";
           musicToggle.textContent = "♫";
+          musicToggle.style.background = "linear-gradient(135deg, #f7d66c, #bd7c16)";
+          musicToggle.style.color = "#1b1304";
+          musicToggle.style.boxShadow = "0 0 22px rgba(248, 201, 76, .55)";
         } catch (error) {
           musicEnabled = false;
           musicToggle.setAttribute("aria-pressed", "false");
