@@ -260,6 +260,20 @@
       .contract-address { font-size: .82rem; }
     }
   
+    .verification-card{max-width:860px;margin:34px auto 0;padding:28px;border:1px solid #d6a63a88;border-radius:22px;background:radial-gradient(ellipse at 0% 0%,#5b3b0d55,transparent 58%),linear-gradient(145deg,#21190cdd,#0c0b09ed);box-shadow:0 18px 50px #0005}
+    .verification-heading{display:flex;align-items:center;gap:15px;margin-bottom:16px}
+    .verification-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border:1px solid #e6bd5d99;border-radius:15px;background:#d6a63a18;color:var(--gold2);font-size:1.6rem;font-weight:900}
+    .verification-eyebrow{color:var(--gold);font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .verification-card h3{margin:2px 0 0;color:var(--gold2);font-size:clamp(1.15rem,3vw,1.55rem)}
+    .verification-card>p{max-width:720px;color:#e3dac8;margin:0 0 20px}
+    .verification-details{display:grid;gap:0;margin:20px 0;padding:4px 16px;border:1px solid #d6a63a33;border-radius:14px;background:#08070599}
+    .verification-details>div{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:11px 0;border-bottom:1px solid #ffffff12}
+    .verification-details>div:last-child{border-bottom:0}
+    .verification-details span{color:var(--muted);font-size:.88rem}
+    .verification-details strong{color:#fff3d2;text-align:right;font-size:.9rem}
+    .verification-button{margin-top:2px}
+    .verification-footnote{margin-top:12px;color:#a99f8b;font-size:.82rem}
+    @media(max-width:600px){.verification-card{padding:21px}.verification-details>div{flex-direction:column;gap:3px}.verification-details strong{text-align:left;overflow-wrap:anywhere}}
     .security-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}.security-card{min-width:0;padding:24px;border:1px solid #d6a63a55;border-radius:20px;background:linear-gradient(145deg,var(--panel),#0c0b09ed)}.security-card h3{color:var(--gold);margin:0 0 10px}.security-results-intro{margin:18px 0 22px;padding:16px 18px;border:1px solid #d6a63a55;border-radius:14px;background:#f3c34b0d}.security-results-intro h3{margin:0 0 8px;color:var(--gold2)}.security-results-intro p{margin:0;color:#e3dac8}.security-good{display:inline-block;margin:4px 0 8px;padding:5px 11px;border:1px solid #55b98788;border-radius:999px;color:#75d6a2;font-size:.82rem;font-weight:800}.security-card .small{font-size:.9rem;color:#cfc4b0}
 .security-score{color:var(--gold2);font-size:clamp(2rem,4vw,2.8rem);font-weight:850;margin:10px 0}.security-status{display:inline-block;padding:5px 11px;border:1px solid #d6a63a88;border-radius:999px;color:var(--gold2);font-size:.82rem;font-weight:750}.security-card ul{padding-left:20px;color:#e3dac8}.security-card li{margin:7px 0}.security-disclaimer{margin-top:22px;border-left:3px solid var(--gold);padding:12px 16px;color:#d7cdb9;background:#f3c34b0d}@media(max-width:760px){.security-grid{grid-template-columns:1fr}}
   .music-toggle {
@@ -449,6 +463,30 @@
         <p class="section-intro" data-i18n="IMEDI — когда надежда становится общей идеей, единство превращается в силу, а будущее открывает новые горизонты.">
           IMEDI — когда надежда становится общей идеей, единство превращается в силу, а будущее открывает новые горизонты.
         </p>
+      </div>
+    </section>
+
+        <div class="verification-card">
+          <div class="verification-heading">
+            <div class="verification-icon" aria-hidden="true">✓</div>
+            <div>
+              <div class="verification-eyebrow" data-i18n="Официальная проверка">Официальная проверка</div>
+              <h3 data-i18n="Официальная верификация проекта">Официальная верификация проекта</h3>
+            </div>
+          </div>
+          <p data-i18n="Публичное подписанное сообщение в BscScan связывает адрес подписанта с официальным смарт-контрактом IMEDI. Любой посетитель может самостоятельно открыть запись и проверить подпись.">
+            Публичное подписанное сообщение в BscScan связывает адрес подписанта с официальным смарт-контрактом IMEDI. Любой посетитель может самостоятельно открыть запись и проверить подпись.
+          </p>
+          <div class="verification-details">
+            <div><span data-i18n="Сеть">Сеть</span><strong>BNB Smart Chain</strong></div>
+            <div><span data-i18n="Токен">Токен</span><strong>IMEDI (BEP-20)</strong></div>
+            <div><span data-i18n="Запись BscScan">Запись BscScan</span><strong>Message Signature #16613</strong></div>
+          </div>
+          <a class="btn primary verification-button" href="https://bscscan.com/verifySig/16613" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="Проверить подпись на BscScan ↗">Проверить подпись на BscScan ↗</span>
+          </a>
+          <div class="verification-footnote" data-i18n="Откроется публичная страница проверки подписи на BscScan.">Откроется публичная страница проверки подписи на BscScan.</div>
+        </div>
       </div>
     </section>
 
@@ -723,6 +761,13 @@
         "Команда проекта IMEDI отправила официальную заявку на спотовый листинг на криптовалютной бирже Bitget с торговой парой IMEDI/USDT.": "The IMEDI project team has submitted an official spot listing application to Bitget for the IMEDI/USDT trading pair.",
         "Заявка подана и ожидает рассмотрения биржей. На данный момент Bitget не подтвердил и не одобрил листинг; его проведение не гарантировано.": "The application has been submitted and is pending exchange review. Bitget has not confirmed or approved the listing, and listing is not guaranteed.",
         "Мы сообщим о дальнейших официальных обновлениях после получения ответа от Bitget.": "We will share further official updates after receiving a response from Bitget.",
+        "Официальная проверка": "OFFICIAL VERIFICATION",
+        "Официальная верификация проекта": "OFFICIAL PROJECT VERIFICATION",
+        "Публичное подписанное сообщение в BscScan связывает адрес подписанта с официальным смарт-контрактом IMEDI. Любой посетитель может самостоятельно открыть запись и проверить подпись.": "A publicly available signed message on BscScan links the signer's address to the official IMEDI smart contract. Anyone can open the record and independently verify the signature.",
+        "Сеть": "Network",
+        "Запись BscScan": "BscScan record",
+        "Проверить подпись на BscScan ↗": "VERIFY SIGNATURE ON BSCSCAN ↗",
+        "Откроется публичная страница проверки подписи на BscScan.": "Opens the public signature verification page on BscScan."
       };
 
       const chineseTranslations = {
@@ -839,6 +884,13 @@
         "Команда проекта IMEDI отправила официальную заявку на спотовый листинг на криптовалютной бирже Bitget с торговой парой IMEDI/USDT.": "IMEDI 项目团队已向 Bitget 加密货币交易所提交 IMEDI/USDT 交易对的正式现货上币申请。",
         "Заявка подана и ожидает рассмотрения биржей. На данный момент Bitget не подтвердил и не одобрил листинг; его проведение не гарантировано.": "申请已提交，目前正在等待交易所审核。Bitget 尚未确认或批准上币，上市也无法保证。",
         "Мы сообщим о дальнейших официальных обновлениях после получения ответа от Bitget.": "收到 Bitget 回复后，我们将公布进一步的官方消息。",
+        "Официальная проверка": "官方验证",
+        "Официальная верификация проекта": "项目官方验证",
+        "Публичное подписанное сообщение в BscScan связывает адрес подписанта с официальным смарт-контрактом IMEDI. Любой посетитель может самостоятельно открыть запись и проверить подпись.": "BscScan 上公开的签名消息将签名者地址与 IMEDI 官方智能合约关联起来。任何访客都可以打开记录并独立验证签名。",
+        "Сеть": "网络",
+        "Запись BscScan": "BscScan 记录",
+        "Проверить подпись на BscScan ↗": "在 BSCSCAN 上验证签名 ↗",
+        "Откроется публичная страница проверки подписи на BscScan.": "将打开 BscScan 上的公开签名验证页面。",
 };
 
       const languageButtons = document.querySelectorAll("[data-lang]");
