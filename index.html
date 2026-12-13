@@ -242,6 +242,11 @@
       text-decoration: underline;
       text-underline-offset: 3px;
     }
+    .news-panel:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      width: calc(50% - 9px);
+      justify-self: center;
+    }
 
     .burn-grid {
       display: grid;
@@ -300,6 +305,7 @@
       .grid { grid-template-columns: 1fr; }
       .news-grid { grid-template-columns: 1fr; }
       .news-panel { padding: 22px; }
+      .news-panel:last-child:nth-child(odd) { grid-column: auto; width: 100%; }
       .contract-panel { grid-column: auto; }
       .contract-address { font-size: .82rem; }
     }
@@ -391,6 +397,17 @@
         <h2 data-i18n="Новости проекта">Новости проекта</h2>
 
         <div class="news-grid">
+          <article class="panel news-panel">
+            <h3 class="news-title" data-i18n="Заявка на листинг в Kraken отправлена">Заявка на листинг в Kraken отправлена</h3>
+            <div class="news-meta">
+              <span class="news-status" data-i18n="Заявка зарегистрирована — ожидает рассмотрения">Заявка зарегистрирована — ожидает рассмотрения</span>
+              <time class="news-date" datetime="2026-12-13" data-i18n="13 декабря 2026">13 декабря 2026</time>
+            </div>
+            <p data-i18n="Команда проекта IMEDI отправила официальную заявку на рассмотрение возможности листинга токена на криптовалютной бирже Kraken.">Команда проекта IMEDI отправила официальную заявку на рассмотрение возможности листинга токена на криптовалютной бирже Kraken.</p>
+            <p data-i18n="Заявка зарегистрирована в портале Kraken Listing Applications под номером KLX-11989.">Заявка зарегистрирована в портале Kraken Listing Applications под номером KLX-11989.</p>
+            <p data-i18n="Подача заявки не означает одобрение листинга или гарантию начала торгов. Решение остаётся за Kraken.">Подача заявки не означает одобрение листинга или гарантию начала торгов. Решение остаётся за Kraken.</p>
+          </article>
+
           <article class="panel news-panel">
             <h3 class="news-title" data-i18n="Заявка на спотовый листинг в BingX отправлена">Заявка на спотовый листинг в BingX отправлена</h3>
             <div class="news-meta">
@@ -782,6 +799,11 @@
         "85/100 — благоприятная оценка Trust Score; более высокий балл означает лучший результат.": "85/100 is a favorable Trust Score; a higher score indicates a better result.",
         "15/100 — низкий Risk Score; более низкий балл означает меньший выявленный риск.": "15/100 is a low Risk Score; a lower score indicates less detected risk.",
 
+        "Заявка на листинг в Kraken отправлена": "Kraken Listing Application Submitted",
+        "Заявка зарегистрирована — ожидает рассмотрения": "Application registered — pending review",
+        "Команда проекта IMEDI отправила официальную заявку на рассмотрение возможности листинга токена на криптовалютной бирже Kraken.": "The IMEDI project team has submitted an official application for the token to be considered for listing on the Kraken cryptocurrency exchange.",
+        "Заявка зарегистрирована в портале Kraken Listing Applications под номером KLX-11989.": "The application is registered in the Kraken Listing Applications portal under reference KLX-11989.",
+        "Подача заявки не означает одобрение листинга или гарантию начала торгов. Решение остаётся за Kraken.": "Submitting an application does not mean the listing has been approved or that trading is guaranteed. The decision remains with Kraken.",
         "Заявка на спотовый листинг в BingX отправлена": "BingX Spot Listing Application Submitted",
         "Заявка отправлена — ожидает предварительного рассмотрения": "Application submitted — pending preliminary review",
         "13 декабря 2026": "13 December 2026",
@@ -905,6 +927,11 @@
         "85/100 — благоприятная оценка Trust Score; более высокий балл означает лучший результат.": "85/100 是良好的 Trust Score 评分；分数越高表示结果越好。",
         "15/100 — низкий Risk Score; более низкий балл означает меньший выявленный риск.": "15/100 是较低的 Risk Score；分数越低表示检测到的风险越小。",
 
+        "Заявка на листинг в Kraken отправлена": "已向 Kraken 提交上币申请",
+        "Заявка зарегистрирована — ожидает рассмотрения": "申请已登记 — 等待审核",
+        "Команда проекта IMEDI отправила официальную заявку на рассмотрение возможности листинга токена на криптовалютной бирже Kraken.": "IMEDI 项目团队已正式提交申请，请求 Kraken 加密货币交易所审核该代币的上币资格。",
+        "Заявка зарегистрирована в портале Kraken Listing Applications под номером KLX-11989.": "该申请已在 Kraken Listing Applications 门户登记，编号为 KLX-11989。",
+        "Подача заявки не означает одобрение листинга или гарантию начала торгов. Решение остаётся за Kraken.": "提交申请并不代表上币已获批准，也不保证交易一定开始。最终决定由 Kraken 作出。",
         "Заявка на спотовый листинг в BingX отправлена": "已向 BingX 提交现货上币申请",
         "Заявка отправлена — ожидает предварительного рассмотрения": "申请已提交 — 等待初步审核",
         "13 декабря 2026": "2026年12月13日",
