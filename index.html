@@ -377,6 +377,7 @@
       <button type="button" data-lang="ru" onclick="window.setImediLanguage && window.setImediLanguage('ru')" aria-pressed="false">Русский</button>
       <button type="button" data-lang="zh" onclick="window.setImediLanguage && window.setImediLanguage('zh')" aria-pressed="false">中文</button>
       <button type="button" data-lang="ka" onclick="window.setImediLanguage && window.setImediLanguage('ka')" aria-pressed="false">ქართული</button>
+      <button type="button" data-lang="es" onclick="window.setImediLanguage && window.setImediLanguage('es')" aria-pressed="false">Español</button>
     </div>
   </header>
 
@@ -1199,22 +1200,25 @@
         const english = language === "en";
         const chinese = language === "zh-CN";
         const georgian = language === "ka";
+        const spanish = language === "es";
         if (burnLoadState === "loading") {
           statusElement.textContent = chinese
             ? "正在从 BNB Smart Chain 加载实时数据…"
             : english
               ? "Loading live data from BNB Smart Chain…"
-              : georgian ? "მიმდინარე მონაცემები იტვირთება BNB Smart Chain-იდან…" : "Загружаем данные из BNB Smart Chain…";
+              : georgian ? "მიმდინარე მონაცემები იტვირთება BNB Smart Chain-იდან…"
+              : spanish ? "Cargando datos en tiempo real desde BNB Smart Chain…" : "Загружаем данные из BNB Smart Chain…";
         } else if (burnLoadState === "success") {
-          const locale = chinese ? "zh-CN" : english ? "en-GB" : georgian ? "ka-GE" : "ru-RU";
+          const locale = chinese ? "zh-CN" : english ? "en-GB" : georgian ? "ka-GE" : spanish ? "es-ES" : "ru-RU";
           const time = burnLastUpdated ? burnLastUpdated.toLocaleString(locale, { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "";
           statusElement.textContent = chinese
             ? `数据已从 BNB Smart Chain 获取。最后更新时间：${time}。`
             : english
               ? `Data received from BNB Smart Chain. Last updated: ${time}.`
-              : georgian ? `მონაცემები მიღებულია BNB Smart Chain-იდან. ბოლო განახლება: ${time}.` : `Данные получены из BNB Smart Chain. Последнее обновление: ${time}.`;
+              : georgian ? `მონაცემები მიღებულია BNB Smart Chain-იდან. ბოლო განახლება: ${time}.`
+              : spanish ? `Datos recibidos de BNB Smart Chain. Última actualización: ${time}.` : `Данные получены из BNB Smart Chain. Последнее обновление: ${time}.`;
         } else {
-          const locale = chinese ? "zh-CN" : english ? "en-GB" : "ru-RU";
+          const locale = chinese ? "zh-CN" : english ? "en-GB" : spanish ? "es-ES" : "ru-RU";
           const time = burnLastUpdated ? burnLastUpdated.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "";
           const date = burnLastUpdated ? burnLastUpdated.toLocaleDateString(locale) : "";
           statusElement.textContent = burnLastUpdated
@@ -1222,7 +1226,8 @@
                 ? `区块链连接暂时中断。显示最近一次成功获取的数据。最后更新：${date} ${time}。`
                 : english
                   ? `Blockchain connection temporarily unavailable. Showing the last successfully fetched data. Last updated: ${date} ${time}.`
-                  : georgian ? `ბლოკჩეინთან კავშირი დროებით მიუწვდომელია. ნაჩვენებია ბოლოს მიღებული მონაცემები. ბოლო განახლება: ${date}, ${time}.` : `Связь с блокчейном временно недоступна. Показаны последние успешно полученные данные. Последнее обновление: ${date} в ${time}.`)
+                  : georgian ? `ბლოკჩეინთან კავშირი დროებით მიუწვდომელია. ნაჩვენებია ბოლოს მიღებული მონაცემები. ბოლო განახლება: ${date}, ${time}.`
+              : spanish ? `La conexión con la cadena de bloques no está disponible temporalmente. Se muestran los últimos datos obtenidos correctamente. Última actualización: ${date} ${time}.` : `Связь с блокчейном временно недоступна. Показаны последние успешно полученные данные. Последнее обновление: ${date} в ${time}.`)
             : (chinese
                 ? "暂时无法连接区块链。显示初始发行参数：已销毁 0，供应量 10,000,000 IMEDI。"
                 : english
@@ -1237,14 +1242,14 @@
         const whole = rawAmount / unit;
         const fraction = (rawAmount % unit).toString().padStart(18, "0").slice(0, 6).replace(/0+$/, "");
         const chinese = language === "zh-CN" || language === "zh";
-        const groupSeparator = language === "en" || chinese ? "," : " ";
-        const decimalSeparator = language === "ru" ? "," : ".";
+        const groupSeparator = language === "en" || chinese ? "," : language === "es" ? "." : " ";
+        const decimalSeparator = language === "ru" || language === "es" ? "," : ".";
         const wholeText = whole.toString().replace(/\B(?=(\d{3})+(?!\d))/g, groupSeparator);
         return wholeText + (fraction ? decimalSeparator + fraction : "");
       }
 
       function formatPercent(value, language) {
-        const locale = language === "en" ? "en-GB" : language === "zh-CN" || language === "zh" ? "zh-CN" : language === "ka" ? "ka-GE" : "ru-RU";
+        const locale = language === "en" ? "en-GB" : language === "zh-CN" || language === "zh" ? "zh-CN" : language === "ka" ? "ka-GE" : language === "es" ? "es-ES" : "ru-RU";
         return new Intl.NumberFormat(locale, {
           minimumFractionDigits: 0, maximumFractionDigits: 4
         }).format(value) + "%";
@@ -1320,7 +1325,7 @@
       }
 
       function setLanguage(language) {
-        const supportedLanguages = ["en", "ru", "zh", "ka"];
+        const supportedLanguages = ["en", "ru", "zh", "ka", "es"];
         if (!supportedLanguages.includes(language)) language = "en";
         const pageLanguage = language === "zh" ? "zh-CN" : language;
 
@@ -1332,6 +1337,7 @@
               ? (chineseTranslations[russianText] || translations[russianText] || russianText)
               : language === "ka"
                 ? (georgianTranslations[russianText] || russianText)
+                : language === "es" ? (spanishTranslations[russianText] || russianText)
                 : russianText;
           element.textContent = translatedText;
         });
@@ -1344,14 +1350,17 @@
         );
         document.querySelector(".language-switch").setAttribute(
           "aria-label",
-          language === "en" ? "Language selection" : language === "zh" ? "语言选择" : language === "ka" ? "ენის არჩევა" : "Выбор языка"
+          language === "en" ? "Language selection" : language === "zh" ? "语言选择" : language === "ka" ? "ენის არჩევა" : language === "es" ? "Selección de idioma" : "Выбор языка"
         );
         document.title = language === "zh"
           ? "IMEDI — 希望 • 团结 • 未来"
-          : language === "ka" ? "IMEDI — იმედი • ერთიანობა • მომავალი" : "IMEDI — Hope • Unity • Future";
+          : language === "ka" ? "IMEDI — იმედი • ერთიანობა • მომავალი"
+          : language === "es" ? "IMEDI — Esperanza • Unidad • Futuro" : "IMEDI — Hope • Unity • Future";
 
         const description = document.querySelector('meta[name="description"]');
-        description.content = language === "ka"
+        description.content = language === "es"
+          ? "IMEDI — esperanza, unidad y futuro. Suministro fijo de 10.000.000 IMEDI y función de quema de tokens."
+          : language === "ka"
           ? "IMEDI — იმედი, ერთიანობა და მომავალი. ტოკენის ფიქსირებული მიწოდება: 10,000,000 IMEDI; მხარდაჭერილია ტოკენების დაწვა."
           : language === "en"
           ? "IMEDI — hope, unity, and the future. A token with a fixed supply of 10,000,000 IMEDI and a burn function."
@@ -1361,7 +1370,9 @@
 
         const heroImage = document.querySelector(".hero-visual img");
         if (heroImage) {
-          heroImage.alt = language === "zh"
+          heroImage.alt = language === "es"
+            ? "Moneda dorada redonda de IMEDI — HOPE • UNITY • FUTURE"
+            : language === "zh"
             ? "IMEDI 金色圆形硬币 — HOPE • UNITY • FUTURE"
             : language === "en"
               ? "Round gold IMEDI coin — HOPE • UNITY • FUTURE"
