@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMEDI — preview of the running mascot</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #090806; }
+  #sitePreview { display: block; width: 100%; height: 100%; border: 0; background: #090806; }
+  #runner {
+    position: fixed;
+    z-index: 9999;
+    top: 16vh;
+    right: max(10px, env(safe-area-inset-right));
+    width: 42px;
+    height: 58px;
+    pointer-events: none;
+    filter: drop-shadow(0 0 7px rgba(248,201,76,.58));
+    transition: top 180ms ease-out;
+    opacity: .94;
+  }
+  #runner svg { width: 100%; height: 100%; overflow: visible; }
+  #runner .figure { transform-origin: 50% 50%; animation: bounce .34s ease-in-out infinite alternate; }
+  #runner .leg-a { transform-origin: 20px 39px; animation: legA .34s ease-in-out infinite alternate; }
+  #runner .leg-b { transform-origin: 20px 39px; animation: legB .34s ease-in-out infinite alternate; }
+  #runner.up .figure { animation-direction: alternate-reverse; }
+  @keyframes bounce { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-3px) rotate(3deg); } }
+  @keyframes legA { from { transform: rotate(28deg); } to { transform: rotate(-24deg); } }
+  @keyframes legB { from { transform: rotate(-24deg); } to { transform: rotate(28deg); } }
+  @media (max-width: 600px) {
+    #runner { width: 34px; height: 48px; right: max(7px, env(safe-area-inset-right)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #runner, #runner .figure, #runner .leg-a, #runner .leg-b { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<iframe id="sitePreview" src="/" title="IMEDI website preview"></iframe>
+<div id="runner" aria-hidden="true">
+  <svg viewBox="0 0 40 56" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="goldRunner" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff2a6"/>
+        <stop offset=".5" stop-color="#ffc928"/>
+        <stop offset="1" stop-color="#d88700"/>
+      </linearGradient>
+    </defs>
+    <g class="figure" fill="none" stroke="url(#goldRunner)" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="20" cy="8" r="5.1" fill="url(#goldRunner)" stroke="none"/>
+      <path d="M8 17.5 L19 25 L32 16.5" stroke-width="4.3"/>
+      <path d="M19 24.5 L20 38" stroke-width="4.3"/>
+      <path d="M8 17.5 L4.5 13.5 M32 16.5 L35 12.5" stroke-width="2.8"/>
+    </g>
+    <path class="leg-a" d="M20 37 L11 48" stroke="url(#goldRunner)" stroke-width="4" stroke-linecap="round"/>
+    <path class="leg-b" d="M20 37 L29 48" stroke="url(#goldRunner)" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+</div>
+<script>
+(() => {
+  const frame = document.getElementById("sitePreview");
+  const runner = document.getElementById("runner");
+  let previousY = 0;
+  let attached = false;
+  function update(scrollY, maxScroll) {
+    const progress = maxScroll > 0 ? Math.max(0, Math.min(1, scrollY / maxScroll)) : 0;
+    const min = window.innerHeight * 0.16;
+    const max = window.innerHeight * 0.76;
+    runner.style.top = (min + (max - min) * progress) + "px";
+    runner.classList.toggle("up", scrollY < previousY);
+    previousY = scrollY;
+  }
+  function attach() {
+    try {
+      const win = frame.contentWindow;
+      const doc = frame.contentDocument;
+      if (!win || !doc || !doc.documentElement) return;
+      const onScroll = () => {
+        const root = doc.documentElement;
+        const maxScroll = Math.max(0, root.scrollHeight - win.innerHeight);
+        update(win.scrollY || root.scrollTop || 0, maxScroll);
+      };
+      win.addEventListener("scroll", onScroll, { passive: true });
+      win.addEventListener("resize", onScroll);
+      onScroll();
+      attached = true;
+    } catch (_) {
+      attached = false;
+    }
+  }
+  frame.addEventListener("load", attach);
+  window.addEventListener("resize", () => { if (attached) attach(); });
+  setTimeout(attach, 700);
+})();
+</script>
+</body>
+</html>
