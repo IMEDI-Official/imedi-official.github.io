@@ -1199,106 +1199,21 @@
     })();
   </script>
 
+  <script src="https://cdn.jsdelivr.net/npm/soundfont-player@0.12.0/dist/soundfont-player.min.js"></script>
   <script>
-    // Original festive instrumental theme for IMEDI — bell-like, no vocals, no external audio.
+    // Original IMEDI festive instrumental arrangement, played with sampled MIDI instruments.
     (() => {
-      const button = document.getElementById("musicToggle");
-      if (!button) return;
-      let audio = null, timer = null, enabled = false, step = 0;
-      const tempo = 0.25; // cheerful 120 BPM eighth-note pulse
-      const progression = [
-        { bass: 98.00, chord: [196.00, 246.94, 293.66], arp: [392.00, 493.88, 587.33, 493.88] }, // G
-        { bass: 73.42, chord: [146.83, 185.00, 220.00], arp: [293.66, 369.99, 440.00, 369.99] }, // D
-        { bass: 82.41, chord: [164.81, 196.00, 246.94], arp: [329.63, 392.00, 493.88, 392.00] }, // Em
-        { bass: 65.41, chord: [130.81, 164.81, 196.00], arp: [261.63, 329.63, 392.00, 329.63] }  // C
-      ];
-      // A new, original winter melody with a bright sleigh-bell character.
-      const melody = [
-        587.33, 493.88, 440.00, 392.00, 440.00, 493.88, 587.33, 493.88,
-        659.25, 523.25, 493.88, 440.00, 493.88, 523.25, 659.25, 523.25,
-        587.33, 493.88, 440.00, 392.00, 440.00, 493.88, 587.33, 587.33,
-        659.25, 587.33, 523.25, 493.88, 440.00, 392.00, 440.00, 392.00
-      ];
-      function paint(on, title) {
-        button.setAttribute("aria-pressed", String(on));
-        button.setAttribute("aria-label", on ? "Выключить новогоднюю мелодию IMEDI" : "Включить новогоднюю мелодию IMEDI");
-        button.title = title || (on ? "Новогодняя мелодия IMEDI включена — нажмите, чтобы выключить" : "Включить новогоднюю мелодию IMEDI");
-        button.style.background = on ? "linear-gradient(135deg,#f7d66c,#bd7c16)" : "rgba(15,23,38,.9)";
-        button.style.color = on ? "#1b1304" : "#e7d4a5";
-        button.style.boxShadow = on ? "0 0 22px rgba(248,201,76,.55)" : "0 4px 18px rgba(0,0,0,.22)";
-      }
-      function tone(freq, at, duration, volume, wave, attack = 0.025) {
-        const osc = audio.createOscillator(), gain = audio.createGain();
-        osc.type = wave;
-        osc.frequency.setValueAtTime(freq, at);
-        gain.gain.setValueAtTime(0.0001, at);
-        gain.gain.exponentialRampToValueAtTime(volume, at + attack);
-        gain.gain.exponentialRampToValueAtTime(0.0001, at + duration);
-        osc.connect(gain); gain.connect(audio.destination);
-        osc.start(at); osc.stop(at + duration + 0.03);
-      }
-      function bell(freq, at, volume = 0.052) {
-        // Two soft sine partials create a clear, rounded bell/chime tone.
-        tone(freq, at, 0.62, volume, "sine", 0.006);
-        tone(freq * 2.756, at, 0.34, volume * 0.19, "sine", 0.004);
-      }
-      function phrase() {
-        if (!enabled || !audio || audio.state !== "running") return;
-        const at = audio.currentTime + 0.035;
-        const bar = Math.floor(step / 8) % progression.length;
-        const beat = step % 8;
-        const part = progression[bar];
-
-        if (beat === 0) {
-          part.chord.forEach((freq, i) => tone(freq, at, 1.85, i === 0 ? 0.018 : 0.013, "sine", 0.2));
-        }
-        if (beat % 2 === 0) {
-          bell(part.arp[(beat / 2) % 4], at, 0.018);
-          tone(part.bass, at, 0.52, 0.052, "sine", 0.025);
-        }
-        bell(melody[step % melody.length], at + 0.008, 0.052);
-        step++;
-      }
-      async function start() {
-        const Audio = window.AudioContext || window.webkitAudioContext;
-        if (!Audio) throw new Error("Web Audio API недоступен");
-        if (!audio || audio.state === "closed") audio = new Audio();
-        await audio.resume();
-        if (audio.state !== "running") throw new Error("AudioContext не перешёл в running");
-        if (enabled) return;
-        enabled = true;
-        phrase();
-        timer = window.setInterval(phrase, tempo * 1000);
-        paint(true);
-      }
-      async function stop() {
-        enabled = false;
-        if (timer !== null) window.clearInterval(timer);
-        timer = null;
-        if (audio && audio.state !== "closed") await audio.suspend();
-        paint(false);
-      }
-      button.addEventListener("click", async () => {
-        try {
-          if (enabled) await stop(); else await start();
-        } catch (error) {
-          enabled = false;
-          if (timer !== null) window.clearInterval(timer);
-          timer = null;
-          paint(false, "Не удалось запустить звук. Нажмите ещё раз или проверьте настройки браузера.");
-          console.error("IMEDI music:", error);
-        }
-      });
-      function firstGesture(event) {
-        if (event && event.target && event.target.closest && event.target.closest("#musicToggle")) return;
-        if (enabled) return;
-        document.removeEventListener("pointerdown", firstGesture, true);
-        document.removeEventListener("keydown", firstGesture, true);
-        start().catch(error => { console.warn("IMEDI music:", error); paint(false, "Нажмите кнопку ♫, чтобы включить музыку"); });
-      }
-      document.addEventListener("pointerdown", firstGesture, true);
-      document.addEventListener("keydown", firstGesture, true);
-      start().catch(() => paint(false, "Нажмите кнопку ♫ или коснитесь страницы, чтобы включить музыку"));
+      const button=document.getElementById("musicToggle"); if(!button)return;
+      let ctx=null,bells=null,piano=null,on=false,timer=null;
+      const melody=[[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1],[74,1],[76,4],[77,1],[77,1],[77,1],[77,1],[77,1],[76,1],[76,1],[76,1],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2]];
+      const chords=[[55,59,62],[50,54,57],[52,55,59],[48,52,55]];
+      function paint(v,msg){button.setAttribute("aria-pressed",String(v));button.setAttribute("aria-label",v?"Выключить новогоднюю мелодию IMEDI":"Включить новогоднюю мелодию IMEDI");button.title=msg||(v?"Новогодняя мелодия IMEDI включена — нажмите, чтобы выключить":"Включить новогоднюю мелодию IMEDI");button.style.background=v?"linear-gradient(135deg,#f7d66c,#bd7c16)":"rgba(15,23,38,.9)";button.style.color=v?"#1b1304":"#e7d4a5";button.style.boxShadow=v?"0 0 22px rgba(248,201,76,.55)":"0 4px 18px rgba(0,0,0,.22)";}
+      async function prepare(){const A=window.AudioContext||window.webkitAudioContext;if(!A)throw Error("Web Audio unavailable");if(!ctx||ctx.state==="closed")ctx=new A();await ctx.resume();if(!window.Soundfont)throw Error("SoundFont library unavailable");if(!bells||!piano){[bells,piano]=await Promise.all([window.Soundfont.instrument(ctx,"tubular_bells",{soundfont:"FluidR3_GM",gain:.8}),window.Soundfont.instrument(ctx,"acoustic_grand_piano",{soundfont:"FluidR3_GM",gain:.8})]);}}
+      function loop(){if(!on||!ctx||ctx.state!=="running")return;const start=ctx.currentTime+.12;let cursor=0;for(const [n,d] of melody){bells.play(n,start+cursor*.25,{duration:Math.max(.18,d*.22),gain:.72});cursor+=d;}let t=0;for(const chord of chords){for(const n of chord)piano.play(n,start+t,{duration:1.85,gain:.19});t+=2;}timer=setTimeout(loop,cursor*250);}
+      async function start(){await prepare();if(on)return;on=true;loop();paint(true);}
+      function stop(){on=false;if(timer!==null)clearTimeout(timer);timer=null;if(ctx&&ctx.state!=="closed")ctx.suspend();paint(false);}
+      button.addEventListener("click",async()=>{try{if(on)stop();else await start();}catch(e){on=false;if(timer!==null)clearTimeout(timer);timer=null;paint(false,"Не удалось загрузить музыкальные инструменты. Проверьте подключение и нажмите ещё раз.");console.error("IMEDI MIDI music:",e);}});
+      document.addEventListener("visibilitychange",()=>{if(document.hidden&&on)stop();});paint(false,"Включить новогоднюю MIDI-мелодию IMEDI");
     })();
   </script>
 
