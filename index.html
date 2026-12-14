@@ -1201,19 +1201,104 @@
 
   <script src="https://cdn.jsdelivr.net/npm/soundfont-player@0.12.0/dist/soundfont-player.min.js"></script>
   <script>
-    // Original IMEDI festive instrumental arrangement, played with sampled MIDI instruments.
+    // IMEDI festive instrumental player: keep playing across background tabs.
     (() => {
-      const button=document.getElementById("musicToggle"); if(!button)return;
-      let ctx=null,bells=null,piano=null,on=false,timer=null;
-      const melody=[[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1],[74,1],[76,4],[77,1],[77,1],[77,1],[77,1],[77,1],[76,1],[76,1],[76,1],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2]];
-      const chords=[[55,59,62],[50,54,57],[52,55,59],[48,52,55]];
-      function paint(v,msg){button.setAttribute("aria-pressed",String(v));button.setAttribute("aria-label",v?"Выключить новогоднюю мелодию IMEDI":"Включить новогоднюю мелодию IMEDI");button.title=msg||(v?"Новогодняя мелодия IMEDI включена — нажмите, чтобы выключить":"Включить новогоднюю мелодию IMEDI");button.style.background=v?"linear-gradient(135deg,#f7d66c,#bd7c16)":"rgba(15,23,38,.9)";button.style.color=v?"#1b1304":"#e7d4a5";button.style.boxShadow=v?"0 0 22px rgba(248,201,76,.55)":"0 4px 18px rgba(0,0,0,.22)";}
-      async function prepare(){const A=window.AudioContext||window.webkitAudioContext;if(!A)throw Error("Web Audio unavailable");if(!ctx||ctx.state==="closed")ctx=new A();await ctx.resume();if(!window.Soundfont)throw Error("SoundFont library unavailable");if(!bells||!piano){[bells,piano]=await Promise.all([window.Soundfont.instrument(ctx,"tubular_bells",{soundfont:"FluidR3_GM",gain:.8}),window.Soundfont.instrument(ctx,"acoustic_grand_piano",{soundfont:"FluidR3_GM",gain:.8})]);}}
-      function loop(){if(!on||!ctx||ctx.state!=="running")return;const start=ctx.currentTime+.12;let cursor=0;for(const [n,d] of melody){bells.play(n,start+cursor*.25,{duration:Math.max(.18,d*.22),gain:.72});cursor+=d;}let t=0;for(const chord of chords){for(const n of chord)piano.play(n,start+t,{duration:1.85,gain:.19});t+=2;}timer=setTimeout(loop,cursor*250);}
-      async function start(){await prepare();if(on)return;on=true;loop();paint(true);}
-      function stop(){on=false;if(timer!==null)clearTimeout(timer);timer=null;if(ctx&&ctx.state!=="closed")ctx.suspend();paint(false);}
-      button.addEventListener("click",async()=>{try{if(on)stop();else await start();}catch(e){on=false;if(timer!==null)clearTimeout(timer);timer=null;paint(false,"Не удалось загрузить музыкальные инструменты. Проверьте подключение и нажмите ещё раз.");console.error("IMEDI MIDI music:",e);}});
-      document.addEventListener("visibilitychange",()=>{if(document.hidden&&on)stop();});paint(false,"Включить новогоднюю MIDI-мелодию IMEDI");
+      const button = document.getElementById("musicToggle");
+      if (!button) return;
+
+      let ctx = null, bells = null, piano = null, on = false, timer = null, startPromise = null;
+      const melody = [[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1],[74,1],[76,4],[77,1],[77,1],[77,1],[77,1],[77,1],[76,1],[76,1],[76,1],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2]];
+      const chords = [[55,59,62],[50,54,57],[52,55,59],[48,52,55]];
+
+      function paint(v, msg) {
+        button.setAttribute("aria-pressed", String(v));
+        button.setAttribute("aria-label", v ? "Выключить новогоднюю мелодию IMEDI" : "Включить новогоднюю мелодию IMEDI");
+        button.title = msg || (v ? "Новогодняя мелодия IMEDI включена — нажмите, чтобы выключить" : "Включить новогоднюю мелодию IMEDI");
+        button.style.background = v ? "linear-gradient(135deg,#f7d66c,#bd7c16)" : "rgba(15,23,38,.9)";
+        button.style.color = v ? "#1b1304" : "#e7d4a5";
+        button.style.boxShadow = v ? "0 0 22px rgba(248,201,76,.55)" : "0 4px 18px rgba(0,0,0,.22)";
+      }
+
+      async function prepare() {
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (!Audio) throw new Error("Web Audio unavailable");
+        if (!ctx || ctx.state === "closed") ctx = new Audio();
+        if (!window.Soundfont) throw new Error("SoundFont library unavailable");
+        if (!bells || !piano) {
+          [bells, piano] = await Promise.all([
+            window.Soundfont.instrument(ctx, "tubular_bells", { soundfont: "FluidR3_GM", gain: .8 }),
+            window.Soundfont.instrument(ctx, "acoustic_grand_piano", { soundfont: "FluidR3_GM", gain: .8 })
+          ]);
+        }
+        await ctx.resume();
+        if (ctx.state !== "running") throw new Error("Audio playback is waiting for browser permission");
+      }
+
+      function playCycle() {
+        if (!on || !ctx || ctx.state !== "running") return;
+        const startAt = ctx.currentTime + .15;
+        let cursor = 0;
+        for (const [note, beat] of melody) {
+          bells.play(note, startAt + cursor * .25, { duration: Math.max(.18, beat * .22), gain: .72 });
+          cursor += beat;
+        }
+        let chordTime = 0;
+        for (const chord of chords) {
+          for (const note of chord) piano.play(note, startAt + chordTime, { duration: 1.85, gain: .19 });
+          chordTime += 2;
+        }
+        timer = window.setTimeout(playCycle, cursor * 250);
+      }
+
+      function start() {
+        if (on) return Promise.resolve();
+        if (startPromise) return startPromise;
+        startPromise = (async () => {
+          await prepare();
+          if (on) return;
+          on = true;
+          playCycle();
+          paint(true);
+        })().catch(error => {
+          on = false;
+          if (timer !== null) window.clearTimeout(timer);
+          timer = null;
+          paint(false, "Нажмите, чтобы включить новогоднюю музыку IMEDI. Если браузер блокирует автозапуск, первый запуск требует нажатия.");
+          console.info("IMEDI music awaits browser permission:", error);
+        }).finally(() => { startPromise = null; });
+        return startPromise;
+      }
+
+      function stop() {
+        on = false;
+        if (timer !== null) window.clearTimeout(timer);
+        timer = null;
+        if (ctx && ctx.state !== "closed") ctx.suspend();
+        paint(false);
+      }
+
+      button.addEventListener("click", () => {
+        if (on) stop();
+        else start();
+      });
+
+      // Browsers may block autoplay until the visitor interacts with the page.
+      // Try automatically; if blocked, the existing music button remains available.
+      paint(false, "Пробуем включить музыку автоматически. Если браузер заблокирует звук, нажмите эту кнопку.");
+      start();
+
+      // Do not stop music when the visitor switches to another tab or app.
+      // If the browser suspends audio itself, attempt to resume when the page returns.
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && on && ctx && ctx.state !== "running") {
+          ctx.resume().then(() => { if (on && ctx.state === "running") playCycle(); }).catch(() => {});
+        }
+      });
+      window.addEventListener("pageshow", () => {
+        if (on && ctx && ctx.state !== "running") {
+          ctx.resume().then(() => { if (on && ctx.state === "running") playCycle(); }).catch(() => {});
+        }
+      });
     })();
   </script>
 
