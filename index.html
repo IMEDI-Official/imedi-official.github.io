@@ -1200,28 +1200,29 @@
   </script>
 
   <script>
-    // Original uplifting instrumental theme for IMEDI — no vocals or external audio.
+    // Original festive instrumental theme for IMEDI — bell-like, no vocals, no external audio.
     (() => {
       const button = document.getElementById("musicToggle");
       if (!button) return;
       let audio = null, timer = null, enabled = false, step = 0;
-      const tempo = 0.268; // gentle, lively 112 BPM eighth-note pulse
+      const tempo = 0.25; // cheerful 120 BPM eighth-note pulse
       const progression = [
-        { bass: 130.81, chord: [261.63, 329.63, 392.00], arp: [523.25, 659.25, 783.99, 659.25] }, // C
-        { bass: 98.00,  chord: [246.94, 293.66, 392.00], arp: [493.88, 587.33, 783.99, 587.33] }, // G
-        { bass: 110.00, chord: [220.00, 261.63, 329.63], arp: [440.00, 523.25, 659.25, 523.25] }, // Am
-        { bass: 87.31,  chord: [174.61, 220.00, 261.63], arp: [349.23, 440.00, 523.25, 440.00] }  // F
+        { bass: 98.00, chord: [196.00, 246.94, 293.66], arp: [392.00, 493.88, 587.33, 493.88] }, // G
+        { bass: 73.42, chord: [146.83, 185.00, 220.00], arp: [293.66, 369.99, 440.00, 369.99] }, // D
+        { bass: 82.41, chord: [164.81, 196.00, 246.94], arp: [329.63, 392.00, 493.88, 392.00] }, // Em
+        { bass: 65.41, chord: [130.81, 164.81, 196.00], arp: [261.63, 329.63, 392.00, 329.63] }  // C
       ];
+      // A new, original winter melody with a bright sleigh-bell character.
       const melody = [
-        783.99, 659.25, 587.33, 523.25, 659.25, 783.99, 880.00, 783.99,
-        783.99, 698.46, 587.33, 493.88, 587.33, 698.46, 783.99, 880.00,
-        659.25, 783.99, 880.00, 783.99, 659.25, 587.33, 523.25, 587.33,
-        698.46, 783.99, 880.00, 1046.50, 880.00, 783.99, 698.46, 659.25
+        587.33, 493.88, 440.00, 392.00, 440.00, 493.88, 587.33, 493.88,
+        659.25, 523.25, 493.88, 440.00, 493.88, 523.25, 659.25, 523.25,
+        587.33, 493.88, 440.00, 392.00, 440.00, 493.88, 587.33, 587.33,
+        659.25, 587.33, 523.25, 493.88, 440.00, 392.00, 440.00, 392.00
       ];
       function paint(on, title) {
         button.setAttribute("aria-pressed", String(on));
-        button.setAttribute("aria-label", on ? "Выключить мелодию IMEDI" : "Включить мелодию IMEDI");
-        button.title = title || (on ? "Мелодия IMEDI включена — нажмите, чтобы выключить" : "Включить мелодию IMEDI");
+        button.setAttribute("aria-label", on ? "Выключить новогоднюю мелодию IMEDI" : "Включить новогоднюю мелодию IMEDI");
+        button.title = title || (on ? "Новогодняя мелодия IMEDI включена — нажмите, чтобы выключить" : "Включить новогоднюю мелодию IMEDI");
         button.style.background = on ? "linear-gradient(135deg,#f7d66c,#bd7c16)" : "rgba(15,23,38,.9)";
         button.style.color = on ? "#1b1304" : "#e7d4a5";
         button.style.boxShadow = on ? "0 0 22px rgba(248,201,76,.55)" : "0 4px 18px rgba(0,0,0,.22)";
@@ -1236,6 +1237,11 @@
         osc.connect(gain); gain.connect(audio.destination);
         osc.start(at); osc.stop(at + duration + 0.03);
       }
+      function bell(freq, at, volume = 0.052) {
+        // Two soft sine partials create a clear, rounded bell/chime tone.
+        tone(freq, at, 0.62, volume, "sine", 0.006);
+        tone(freq * 2.756, at, 0.34, volume * 0.19, "sine", 0.004);
+      }
       function phrase() {
         if (!enabled || !audio || audio.state !== "running") return;
         const at = audio.currentTime + 0.035;
@@ -1243,20 +1249,14 @@
         const beat = step % 8;
         const part = progression[bar];
 
-        // Soft sustained harmony gives the melody warmth.
         if (beat === 0) {
-          part.chord.forEach((freq, i) => tone(freq, at, 2.0, i === 0 ? 0.026 : 0.018, "sine", 0.22));
+          part.chord.forEach((freq, i) => tone(freq, at, 1.85, i === 0 ? 0.018 : 0.013, "sine", 0.2));
         }
-        // Light, piano-like arpeggio keeps the music moving.
-        tone(part.arp[beat % 4], at, 0.42, 0.045, "triangle", 0.012);
-        // Gentle bass pulse on the main beats.
-        if (beat % 2 === 0) tone(part.bass, at, 0.48, 0.075, "sine", 0.018);
-        // A clear, hopeful top-line melody, lightly syncopated.
-        if (beat === 0 || beat === 3 || beat === 5 || beat === 7) {
-          const note = melody[step % melody.length];
-          tone(note, at + 0.012, 0.48, 0.052, "triangle", 0.018);
-          tone(note * 2, at + 0.012, 0.24, 0.008, "sine", 0.02);
+        if (beat % 2 === 0) {
+          bell(part.arp[(beat / 2) % 4], at, 0.018);
+          tone(part.bass, at, 0.52, 0.052, "sine", 0.025);
         }
+        bell(melody[step % melody.length], at + 0.008, 0.052);
         step++;
       }
       async function start() {
