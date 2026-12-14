@@ -1085,7 +1085,9 @@
         "15 декабря 2026": "2026年12月15日",
         "Команда проекта IMEDI успешно отправила заявку на рассмотрение возможности листинга на криптовалютной бирже DigiFinex.": "IMEDI 项目团队已成功提交在 DigiFinex 加密货币交易所上币的审核申请。",
         "DigiFinex подтвердила, что информация о листинге успешно отправлена и заявка находится на рассмотрении. Если проект пройдёт предварительную проверку, биржа свяжется с нами по электронной почте.": "DigiFinex 已确认上币资料提交成功，申请正在审核中。如果项目通过初步审核，交易所将通过电子邮件与我们联系。",
-        "Подача заявки не означает одобрение листинга или гарантию начала торгов. Решение остаётся за DigiFinex.": "提交申请并不代表上币已获批准，也不保证交易将会开始。最终决定由 DigiFinex 作出。",
+        "Подача заявки не означает одобрение листинга или гарантию начала торгов. Решение остаётся за DigiFinex.": "提交申请并不代表上币已获批准，也不保证交易将会开始。最终决定由 DigiFinex 作出。",,
+        "Русский": "რუსული",
+        "Сканер отметил 9 замечаний: 1 среднего уровня, 3 низкого уровня и 5 информационных. Критических замечаний в отчёте не указано.": "სკანერმა გამოავლინა 9 შენიშვნა: 1 საშუალო დონის, 3 დაბალი დონის და 5 საინფორმაციო. ანგარიშში კრიტიკული შენიშვნები მითითებული არ არის."
       };
 
       const languageButtons = document.querySelectorAll("[data-lang]");
@@ -1110,20 +1112,21 @@
         const language = document.documentElement.lang;
         const english = language === "en";
         const chinese = language === "zh-CN";
+        const georgian = language === "ka";
         if (burnLoadState === "loading") {
           statusElement.textContent = chinese
             ? "正在从 BNB Smart Chain 加载实时数据…"
             : english
               ? "Loading live data from BNB Smart Chain…"
-              : "Загружаем данные из BNB Smart Chain…";
+              : georgian ? "მიმდინარე მონაცემები იტვირთება BNB Smart Chain-იდან…" : "Загружаем данные из BNB Smart Chain…";
         } else if (burnLoadState === "success") {
-          const locale = chinese ? "zh-CN" : english ? "en-GB" : "ru-RU";
+          const locale = chinese ? "zh-CN" : english ? "en-GB" : georgian ? "ka-GE" : "ru-RU";
           const time = burnLastUpdated ? burnLastUpdated.toLocaleString(locale, { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "";
           statusElement.textContent = chinese
             ? `数据已从 BNB Smart Chain 获取。最后更新时间：${time}。`
             : english
               ? `Data received from BNB Smart Chain. Last updated: ${time}.`
-              : `Данные получены из BNB Smart Chain. Последнее обновление: ${time}.`;
+              : georgian ? `მონაცემები მიღებულია BNB Smart Chain-იდან. ბოლო განახლება: ${time}.` : `Данные получены из BNB Smart Chain. Последнее обновление: ${time}.`;
         } else {
           const locale = chinese ? "zh-CN" : english ? "en-GB" : "ru-RU";
           const time = burnLastUpdated ? burnLastUpdated.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "";
@@ -1133,12 +1136,13 @@
                 ? `区块链连接暂时中断。显示最近一次成功获取的数据。最后更新：${date} ${time}。`
                 : english
                   ? `Blockchain connection temporarily unavailable. Showing the last successfully fetched data. Last updated: ${date} ${time}.`
-                  : `Связь с блокчейном временно недоступна. Показаны последние успешно полученные данные. Последнее обновление: ${date} в ${time}.`)
+                  : georgian ? `ბლოკჩეინთან კავშირი დროებით მიუწვდომელია. ნაჩვენებია ბოლოს მიღებული მონაცემები. ბოლო განახლება: ${date}, ${time}.` : `Связь с блокчейном временно недоступна. Показаны последние успешно полученные данные. Последнее обновление: ${date} в ${time}.`)
             : (chinese
                 ? "暂时无法连接区块链。显示初始发行参数：已销毁 0，供应量 10,000,000 IMEDI。"
                 : english
                   ? "Could not connect to the blockchain. Showing initial supply figures: 0 burned, 10,000,000 IMEDI."
-                  : "Не удалось подключиться к блокчейну. Пока показаны исходные параметры: 0 сожжено, 10 000 000 IMEDI。");
+                  : georgian ? "ბლოკჩეინთან დაკავშირება ვერ მოხერხდა. საწყისი მონაცემები: დამწვარია 0, მიწოდება — 10,000,000 IMEDI."
+                    : "Не удалось подключиться к блокчейну. Пока показаны исходные параметры: 0 сожжено, 10 000 000 IMEDI。");
         }
       }
 
@@ -1154,7 +1158,7 @@
       }
 
       function formatPercent(value, language) {
-        const locale = language === "en" ? "en-GB" : language === "zh-CN" || language === "zh" ? "zh-CN" : "ru-RU";
+        const locale = language === "en" ? "en-GB" : language === "zh-CN" || language === "zh" ? "zh-CN" : language === "ka" ? "ka-GE" : "ru-RU";
         return new Intl.NumberFormat(locale, {
           minimumFractionDigits: 0, maximumFractionDigits: 4
         }).format(value) + "%";
@@ -1258,7 +1262,7 @@
         );
         document.title = language === "zh"
           ? "IMEDI — 希望 • 团结 • 未来"
-          : "IMEDI — Hope • Unity • Future";
+          : language === "ka" ? "IMEDI — იმედი • ერთიანობა • მომავალი" : "IMEDI — Hope • Unity • Future";
 
         const description = document.querySelector('meta[name="description"]');
         description.content = language === "en"
@@ -1273,7 +1277,7 @@
             ? "IMEDI 金色圆形硬币 — HOPE • UNITY • FUTURE"
             : language === "en"
               ? "Round gold IMEDI coin — HOPE • UNITY • FUTURE"
-              : "Круглая золотая монета IMEDI — HOPE • UNITY • FUTURE";
+              : language === "ka" ? "IMEDI-ის მრგვალი ოქროს მონეტა — HOPE • UNITY • FUTURE" : "Круглая золотая монета IMEDI — HOPE • UNITY • FUTURE";
         }
 
         languageButtons.forEach((button) => {
