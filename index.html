@@ -1456,12 +1456,13 @@
 
   <script src="https://cdn.jsdelivr.net/npm/soundfont-player@0.12.0/dist/soundfont-player.min.js"></script>
   <script>
-    // IMEDI festive instrumental player: keep playing across background tabs.
+    // IMEDI music player: reliable startup retries, original melody, and manual stop.
     (() => {
       const button = document.getElementById("musicToggle");
       if (!button) return;
 
-      let ctx = null, bells = null, piano = null, on = false, timer = null, startPromise = null;
+      let ctx = null, bells = null, piano = null, on = false;
+      let timer = null, startPromise = null, retryTimer = null, retryCount = 0;
       let userPaused = false;
       const melody = [[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1],[74,1],[76,4],[77,1],[77,1],[77,1],[77,1],[77,1],[76,1],[76,1],[76,1],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2]];
       const chords = [[55,59,62],[50,54,57],[52,55,59],[48,52,55]];
@@ -1479,9 +1480,7 @@
         const Audio = window.AudioContext || window.webkitAudioContext;
         if (!Audio) throw new Error("Web Audio unavailable");
         if (!ctx || ctx.state === "closed") ctx = new Audio();
-        // Request audio permission immediately during the user's click gesture,
-        // before waiting for remote instrument samples to load.
-        const resumeRequest = ctx.resume();
+        const resumeRequest = ctx.state === "running" ? Promise.resolve() : ctx.resume();
         if (!window.Soundfont) throw new Error("SoundFont library unavailable");
         if (!bells || !piano) {
           [bells, piano] = await Promise.all([
@@ -1490,11 +1489,11 @@
           ]);
         }
         await resumeRequest;
-        if (ctx.state !== "running") throw new Error("Audio playback is waiting for browser permission");
+        if (ctx.state !== "running") throw new Error("AudioContext is not running");
       }
 
       function playCycle() {
-        if (!on || !ctx || ctx.state !== "running") return;
+        if (!on || !ctx || ctx.state !== "running" || !bells || !piano) return;
         const startAt = ctx.currentTime + .15;
         let cursor = 0;
         for (const [note, beat] of melody) {
@@ -1509,23 +1508,47 @@
         timer = window.setTimeout(playCycle, cursor * 250);
       }
 
-      function start() {
-        if (on) return Promise.resolve();
+      function scheduleRetry() {
+        if (userPaused || on || document.hidden || retryTimer !== null || retryCount >= 8) return;
+        retryCount += 1;
+        retryTimer = window.setTimeout(() => {
+          retryTimer = null;
+          attemptAutoplay();
+        }, 2000);
+      }
+
+      function start(fromGesture = false) {
+        if (fromGesture) {
+          userPaused = false;
+          retryCount = 0;
+          if (retryTimer !== null) window.clearTimeout(retryTimer);
+          retryTimer = null;
+        }
+        if (userPaused || on) return Promise.resolve();
         if (startPromise) return startPromise;
+
         startPromise = (async () => {
           await prepare();
-          if (on) return;
+          if (userPaused || on) return;
           on = true;
+          retryCount = 0;
+          if (retryTimer !== null) window.clearTimeout(retryTimer);
+          retryTimer = null;
           playCycle();
           paint(true);
         })().catch(error => {
           on = false;
           if (timer !== null) window.clearTimeout(timer);
           timer = null;
-          paint(false, "Нажмите, чтобы включить новогоднюю музыку IMEDI. Если браузер блокирует автозапуск, первый запуск требует нажатия.");
-          console.info("IMEDI music awaits browser permission:", error);
+          paint(false, "Музыка IMEDI загружается. Если не заиграла, нажмите ♫ или коснитесь страницы.");
+          console.info("IMEDI music startup will retry:", error);
+          scheduleRetry();
         }).finally(() => { startPromise = null; });
         return startPromise;
+      }
+
+      function attemptAutoplay() {
+        if (!userPaused && !on && !document.hidden) start(false);
       }
 
       function stop() {
@@ -1533,53 +1556,57 @@
         on = false;
         if (timer !== null) window.clearTimeout(timer);
         timer = null;
-        if (ctx && ctx.state !== "closed") ctx.suspend();
+        if (retryTimer !== null) window.clearTimeout(retryTimer);
+        retryTimer = null;
+        if (ctx && ctx.state !== "closed") ctx.suspend().catch(() => {});
         paint(false);
       }
 
       button.addEventListener("click", () => {
-        if (on) stop();
-        else {
-          userPaused = false;
-          start();
-        }
+        if (on || startPromise) stop();
+        else start(true);
       });
 
-      // Try autoplay on every device. Some browsers allow it; others require a
-      // user gesture, so retry on page lifecycle events and the first page interaction.
-      paint(false, "IMEDI: музыка запускается автоматически, если браузер разрешает звук.");
-      const attemptAutoplay = () => {
-        if (!userPaused && !on && !document.hidden) start();
-      };
+      paint(false, "IMEDI: музыка запускается автоматически после загрузки страницы.");
       if (document.readyState === "complete") {
-        window.setTimeout(attemptAutoplay, 500);
+        window.setTimeout(attemptAutoplay, 1000);
       } else {
-        window.addEventListener("load", () => window.setTimeout(attemptAutoplay, 500), { once: true });
+        window.addEventListener("load", () => window.setTimeout(attemptAutoplay, 1000), { once: true });
       }
-      window.addEventListener("pageshow", () => window.setTimeout(attemptAutoplay, 250));
-      window.addEventListener("focus", attemptAutoplay);
-      document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) {
-          if (on && ctx && ctx.state !== "running") {
-            ctx.resume().then(() => { if (on && ctx.state === "running") playCycle(); }).catch(() => {});
-          } else {
-            attemptAutoplay();
-          }
+
+      // Any real page interaction can unlock audio if autoplay was initially denied.
+      // Keep listening so a slow first-load download can still recover on a later tap.
+      const unlockOnInteraction = event => {
+        if (event.target && event.target.closest && event.target.closest("#musicToggle")) return;
+        if (!userPaused && !on) start(true);
+      };
+      document.addEventListener("pointerdown", unlockOnInteraction, { capture: true, passive: true });
+      document.addEventListener("keydown", unlockOnInteraction, { capture: true });
+
+      window.addEventListener("pageshow", () => {
+        if (on && ctx && ctx.state !== "running") {
+          ctx.resume().then(() => { if (on && ctx.state === "running") playCycle(); }).catch(() => {});
+        } else {
+          attemptAutoplay();
         }
       });
-
-      // If autoplay was blocked, the first ordinary interaction can unlock audio.
-      // Do not intercept the dedicated music button or restart after the visitor turns music off.
-      const unlockOnInteraction = (event) => {
-        if (userPaused || on) return;
-        if (event.target && event.target.closest && event.target.closest("#musicToggle")) return;
-        attemptAutoplay();
-      };
-      document.addEventListener("pointerdown", unlockOnInteraction, { capture: true, passive: true, once: true });
-      document.addEventListener("keydown", unlockOnInteraction, { capture: true, once: true });
+      window.addEventListener("focus", () => {
+        if (on && ctx && ctx.state !== "running") {
+          ctx.resume().then(() => { if (on && ctx.state === "running") playCycle(); }).catch(() => {});
+        } else {
+          attemptAutoplay();
+        }
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) return;
+        if (on && ctx && ctx.state !== "running") {
+          ctx.resume().then(() => { if (on && ctx.state === "running") playCycle(); }).catch(() => {});
+        } else {
+          attemptAutoplay();
+        }
+      });
     })();
   </script>
-
 
   <script>
     // Lightweight decorative snow: responsive, pointer-safe, and independent of music.
