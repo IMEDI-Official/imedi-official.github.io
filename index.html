@@ -60,6 +60,11 @@
     nav a { white-space: nowrap; line-height: 1.35; }
     nav a:hover, .explorer-link:hover { color: var(--gold2); }
 
+    /* Georgian labels wrap the navigation slightly differently; lower the row to align with the brand. */
+    @media (min-width: 761px) {
+      html[lang="ka"] nav { transform: translateY(7px); }
+    }
+
     .language-switch {
       display: flex;
       flex: 0 1 auto;
