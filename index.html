@@ -1540,8 +1540,19 @@
         else start();
       });
 
-      // Mobile browsers require an explicit tap; preserve the original IMEDI melody.
+      // Preserve tap-to-play on mobile. On desktop, attempt autoplay; browsers may still
+      // block sound until the visitor interacts with the page.
       paint(false, "Нажмите ♫, чтобы включить прежнюю мелодию IMEDI.");
+      const mobileDevice = window.matchMedia("(max-width: 760px)").matches ||
+        window.matchMedia("(pointer: coarse)").matches;
+      if (!mobileDevice) {
+        const tryDesktopAutoplay = () => { start(); };
+        if (document.readyState === "complete") {
+          window.setTimeout(tryDesktopAutoplay, 400);
+        } else {
+          window.addEventListener("load", () => window.setTimeout(tryDesktopAutoplay, 400), { once: true });
+        }
+      }
 
       // Do not stop music when the visitor switches to another tab or app.
       // If the browser suspends audio itself, attempt to resume when the page returns.
