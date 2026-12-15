@@ -1602,11 +1602,20 @@
         window.addEventListener("load", () => window.setTimeout(attemptAutoplay, 1000), { once: true });
       }
 
-      // Any real page interaction can unlock audio if autoplay was initially denied.
-      // Keep listening so a slow first-load download can still recover on a later tap.
+      // Mobile browsers generally block audible autoplay until a trusted user gesture.
+      // Create/resume AudioContext synchronously during that gesture, before loading samples.
+      // This also lets the first language-button tap unlock music without restarting it later.
       const unlockOnInteraction = event => {
         if (event.target && event.target.closest && event.target.closest("#musicToggle")) return;
-        if (!userPaused && !on) start(true);
+        if (userPaused || on) return;
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (Audio && (!ctx || ctx.state === "closed")) {
+          try { ctx = new Audio(); } catch (_) {}
+        }
+        if (ctx && ctx.state !== "running" && ctx.state !== "closed") {
+          try { ctx.resume().catch(() => {}); } catch (_) {}
+        }
+        start(false);
       };
       document.addEventListener("pointerdown", unlockOnInteraction, { capture: true, passive: true });
       document.addEventListener("keydown", unlockOnInteraction, { capture: true });
