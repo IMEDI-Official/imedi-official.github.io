@@ -1523,6 +1523,8 @@
           retryCount = 0;
           if (retryTimer !== null) window.clearTimeout(retryTimer);
           retryTimer = null;
+          // Resume synchronously within the trusted click/tap gesture, even if samples are still loading.
+          if (ctx && ctx.state !== "running" && ctx.state !== "closed") ctx.resume().catch(() => {});
         }
         if (userPaused || on) return Promise.resolve();
         if (startPromise) return startPromise;
