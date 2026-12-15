@@ -1617,9 +1617,15 @@
         if (ctx && ctx.state !== "running" && ctx.state !== "closed") {
           try { ctx.resume().catch(() => {}); } catch (_) {}
         }
-        // Treat the first real mobile tap (including a language switch) as the
-        // explicit audio-unlock gesture, and reset any stale autoplay retry state.
-        start(true);
+        // Treat the first real mobile tap (including a language switch) as an
+        // audio-unlock gesture. If autoplay already started loading SoundFonts
+        // before the gesture, retry immediately after that stale attempt settles.
+        const pendingStart = start(true);
+        if (pendingStart) {
+          pendingStart.then(() => {
+            if (!userPaused && !on) start(false);
+          });
+        }
       };
       document.addEventListener("pointerdown", unlockOnInteraction, { capture: true, passive: true });
       document.addEventListener("keydown", unlockOnInteraction, { capture: true });
