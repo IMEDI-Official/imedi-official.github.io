@@ -1617,7 +1617,9 @@
         if (ctx && ctx.state !== "running" && ctx.state !== "closed") {
           try { ctx.resume().catch(() => {}); } catch (_) {}
         }
-        start(false);
+        // Treat the first real mobile tap (including a language switch) as the
+        // explicit audio-unlock gesture, and reset any stale autoplay retry state.
+        start(true);
       };
       document.addEventListener("pointerdown", unlockOnInteraction, { capture: true, passive: true });
       document.addEventListener("keydown", unlockOnInteraction, { capture: true });
