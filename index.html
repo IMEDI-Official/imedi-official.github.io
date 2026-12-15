@@ -1522,6 +1522,9 @@
       }
 
       function playCycle() {
+        // Keep exactly one melody loop alive. Several browser lifecycle events
+        // can fire together when a suspended mobile AudioContext resumes.
+        if (timer !== null) return;
         if (!on || !ctx || ctx.state !== "running" || !bells || !piano) return;
         const startAt = ctx.currentTime + .15;
         let cursor = 0;
@@ -1534,7 +1537,10 @@
           for (const note of chord) piano.play(note, startAt + chordTime, { duration: 1.85, gain: .19 });
           chordTime += 2;
         }
-        timer = window.setTimeout(playCycle, cursor * 250);
+        timer = window.setTimeout(() => {
+          timer = null;
+          playCycle();
+        }, cursor * 250);
       }
 
       function scheduleRetry() {
