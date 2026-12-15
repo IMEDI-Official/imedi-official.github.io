@@ -364,6 +364,31 @@
     @media (prefers-reduced-motion: reduce) {
       #imedi-snow { display: none; }
     }
+
+    /* Mobile-only news layout: one full-width card per row, including inline-positioned cards. */
+    @media only screen and (max-width:760px), only screen and (max-device-width:760px) {
+      .news-grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-auto-flow: row !important;
+        gap: 24px !important;
+        row-gap: 24px !important;
+        margin-top: 24px !important;
+        align-items: stretch !important;
+      }
+      .news-grid > .news-panel {
+        display: block !important;
+        grid-column: 1 / -1 !important;
+        grid-row: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        height: auto !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+      }
+    }
+
 </style>
 </head>
 <body>
@@ -1429,84 +1454,103 @@
     })();
   </script>
 
-  <script src="https://cdn.jsdelivr.net/npm/soundfont-player@0.12.0/dist/soundfont-player.min.js"></script>
   <script>
-    // IMEDI festive instrumental player: keep playing across background tabs.
+    // IMEDI mobile-safe music player: starts only from the visitor's tap.
+    // Uses built-in Web Audio synthesis, so playback does not depend on a CDN.
     (() => {
       const button = document.getElementById("musicToggle");
       if (!button) return;
 
-      let ctx = null, bells = null, piano = null, on = false, timer = null, startPromise = null;
+      let ctx = null, on = false, timer = null, cycleId = 0;
       const melody = [[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1],[74,1],[76,4],[77,1],[77,1],[77,1],[77,1],[77,1],[76,1],[76,1],[76,1],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2]];
       const chords = [[55,59,62],[50,54,57],[52,55,59],[48,52,55]];
 
       function paint(v, msg) {
         button.setAttribute("aria-pressed", String(v));
-        button.setAttribute("aria-label", v ? "Выключить новогоднюю мелодию IMEDI" : "Включить новогоднюю мелодию IMEDI");
-        button.title = msg || (v ? "Новогодняя мелодия IMEDI включена — нажмите, чтобы выключить" : "Включить новогоднюю мелодию IMEDI");
+        button.setAttribute("aria-label", v ? "Выключить музыку IMEDI" : "Включить музыку IMEDI");
+        button.title = msg || (v ? "Музыка IMEDI включена — нажмите, чтобы выключить" : "Нажмите, чтобы включить музыку IMEDI");
         button.style.background = v ? "linear-gradient(135deg,#f7d66c,#bd7c16)" : "rgba(15,23,38,.9)";
         button.style.color = v ? "#1b1304" : "#e7d4a5";
         button.style.boxShadow = v ? "0 0 22px rgba(248,201,76,.55)" : "0 4px 18px rgba(0,0,0,.22)";
       }
 
-      async function prepare() {
-        const Audio = window.AudioContext || window.webkitAudioContext;
-        if (!Audio) throw new Error("Web Audio unavailable");
-        if (!ctx || ctx.state === "closed") ctx = new Audio();
-        // Request audio permission immediately during the user's click gesture,
-        // before waiting for remote instrument samples to load.
-        const resumeRequest = ctx.resume();
-        if (!window.Soundfont) throw new Error("SoundFont library unavailable");
-        if (!bells || !piano) {
-          [bells, piano] = await Promise.all([
-            window.Soundfont.instrument(ctx, "tubular_bells", { soundfont: "FluidR3_GM", gain: .8 }),
-            window.Soundfont.instrument(ctx, "acoustic_grand_piano", { soundfont: "FluidR3_GM", gain: .8 })
-          ]);
-        }
-        await resumeRequest;
-        if (ctx.state !== "running") throw new Error("Audio playback is waiting for browser permission");
+      function noteFrequency(note) { return 440 * Math.pow(2, (note - 69) / 12); }
+
+      function playNote(note, when, duration, volume, wave) {
+        if (!ctx || ctx.state !== "running") return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        osc.type = wave || "sine";
+        osc.frequency.setValueAtTime(noteFrequency(note), when);
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(3200, when);
+        gain.gain.setValueAtTime(0.0001, when);
+        gain.gain.exponentialRampToValueAtTime(Math.max(0.001, volume), when + 0.035);
+        gain.gain.setValueAtTime(Math.max(0.001, volume) * 0.72, when + Math.max(0.06, duration * 0.55));
+        gain.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(when);
+        osc.stop(when + duration + 0.03);
       }
 
       function playCycle() {
         if (!on || !ctx || ctx.state !== "running") return;
-        const startAt = ctx.currentTime + .15;
+        const thisCycle = ++cycleId;
+        const startAt = ctx.currentTime + 0.08;
         let cursor = 0;
         for (const [note, beat] of melody) {
-          bells.play(note, startAt + cursor * .25, { duration: Math.max(.18, beat * .22), gain: .72 });
+          playNote(note, startAt + cursor * 0.25, Math.max(0.16, beat * 0.22), 0.11, "sine");
           cursor += beat;
         }
         let chordTime = 0;
         for (const chord of chords) {
-          for (const note of chord) piano.play(note, startAt + chordTime, { duration: 1.85, gain: .19 });
+          for (const note of chord) playNote(note, startAt + chordTime, 1.8, 0.035, "triangle");
           chordTime += 2;
         }
-        timer = window.setTimeout(playCycle, cursor * 250);
+        timer = window.setTimeout(() => {
+          if (on && thisCycle === cycleId) playCycle();
+        }, cursor * 250);
       }
 
       function start() {
-        if (on) return Promise.resolve();
-        if (startPromise) return startPromise;
-        startPromise = (async () => {
-          await prepare();
-          if (on) return;
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (!Audio) {
+          paint(false, "Этот браузер не поддерживает воспроизведение музыки.");
+          return;
+        }
+        try {
+          if (!ctx || ctx.state === "closed") ctx = new Audio();
+          const resume = ctx.resume();
           on = true;
-          playCycle();
-          paint(true);
-        })().catch(error => {
-          on = false;
           if (timer !== null) window.clearTimeout(timer);
           timer = null;
-          paint(false, "Нажмите, чтобы включить новогоднюю музыку IMEDI. Если браузер блокирует автозапуск, первый запуск требует нажатия.");
-          console.info("IMEDI music awaits browser permission:", error);
-        }).finally(() => { startPromise = null; });
-        return startPromise;
+          Promise.resolve(resume).then(() => {
+            if (on && ctx.state === "running") {
+              playCycle();
+              paint(true);
+            } else if (on) {
+              paint(false, "Нажмите ещё раз, чтобы разрешить звук в браузере.");
+              on = false;
+            }
+          }).catch(() => {
+            on = false;
+            paint(false, "Нажмите ещё раз, чтобы разрешить звук в браузере.");
+          });
+        } catch (error) {
+          on = false;
+          paint(false, "Не удалось запустить звук. Попробуйте нажать ещё раз.");
+        }
       }
 
       function stop() {
         on = false;
+        cycleId++;
         if (timer !== null) window.clearTimeout(timer);
         timer = null;
-        if (ctx && ctx.state !== "closed") ctx.suspend();
+        if (ctx && ctx.state !== "closed") ctx.suspend().catch(() => {});
         paint(false);
       }
 
@@ -1515,20 +1559,8 @@
         else start();
       });
 
-      // Attempt autoplay. If the browser blocks it, retry on the visitor's
-      // first deliberate interaction with the page (browser policy requirement).
-      paint(false, "Музыка включится автоматически, если браузер разрешит звук. Если нет — нажмите ♫.");
-      start();
-      const unlockMusicOnFirstInteraction = () => {
-        if (!on) start();
-        document.removeEventListener("pointerdown", unlockMusicOnFirstInteraction, true);
-        document.removeEventListener("keydown", unlockMusicOnFirstInteraction, true);
-      };
-      document.addEventListener("pointerdown", unlockMusicOnFirstInteraction, true);
-      document.addEventListener("keydown", unlockMusicOnFirstInteraction, true);
-
-      // Do not stop music when the visitor switches to another tab or app.
-      // If the browser suspends audio itself, attempt to resume when the page returns.
+      // Mobile browsers block autoplay: wait for the explicit music-button tap.
+      paint(false, "Нажмите ♫, чтобы включить музыку IMEDI.");
       document.addEventListener("visibilitychange", () => {
         if (!document.hidden && on && ctx && ctx.state !== "running") {
           ctx.resume().then(() => { if (on && ctx.state === "running") playCycle(); }).catch(() => {});
@@ -1539,66 +1571,6 @@
           ctx.resume().then(() => { if (on && ctx.state === "running") playCycle(); }).catch(() => {});
         }
       });
-    })();
-  </script>
-
-
-  <script>
-    // Lightweight decorative snow: responsive, pointer-safe, and independent of music.
-    (() => {
-      const canvas = document.getElementById("imedi-snow");
-      if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-      let width = 0, height = 0, flakes = [], frame = 0, running = false;
-      const count = Math.min(95, Math.max(38, Math.floor(window.innerWidth / 15)));
-      const random = (min, max) => Math.random() * (max - min) + min;
-      function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = Math.floor(width * dpr);
-        canvas.height = Math.floor(height * dpr);
-        canvas.style.width = width + "px";
-        canvas.style.height = height + "px";
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        flakes = Array.from({ length: count }, () => ({
-          x: random(0, width), y: random(-height, height), r: random(1, 3.1),
-          speed: random(.45, 1.45), drift: random(-.32, .32), phase: random(0, Math.PI * 2),
-          alpha: random(.32, .82)
-        }));
-      }
-      function draw() {
-        if (document.hidden) { running = false; return; }
-        ctx.clearRect(0, 0, width, height);
-        for (const f of flakes) {
-          f.phase += .012;
-          f.x += f.drift + Math.sin(f.phase) * .22;
-          f.y += f.speed;
-          if (f.y > height + 5) { f.y = -8; f.x = random(0, width); }
-          if (f.x < -8) f.x = width + 8;
-          if (f.x > width + 8) f.x = -8;
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(255,250,231," + f.alpha + ")";
-          ctx.fill();
-        }
-        frame = window.requestAnimationFrame(draw);
-      }
-      function startSnow() {
-        if (running) return;
-        running = true;
-        frame = window.requestAnimationFrame(draw);
-      }
-      window.addEventListener("resize", resize, { passive: true });
-      document.addEventListener("visibilitychange", () => {
-        if (document.hidden) {
-          if (frame) window.cancelAnimationFrame(frame);
-          running = false;
-        } else startSnow();
-      });
-      resize();
-      startSnow();
     })();
   </script>
 </body>
