@@ -1506,7 +1506,9 @@
         const Audio = window.AudioContext || window.webkitAudioContext;
         if (!Audio) throw new Error("Web Audio unavailable");
         if (!ctx || ctx.state === "closed") ctx = new Audio();
-        const resumeRequest = ctx.state === "running" ? Promise.resolve() : ctx.resume();
+        // Do not keep the autoplay resume promise: mobile browsers may reject it
+        // before a user gesture. A later trusted tap resumes the same context;
+        // await a fresh resume only after the SoundFont samples have loaded.
         if (!window.Soundfont) throw new Error("SoundFont library unavailable");
         if (!bells || !piano) {
           [bells, piano] = await Promise.all([
@@ -1514,7 +1516,7 @@
             window.Soundfont.instrument(ctx, "acoustic_grand_piano", { soundfont: "FluidR3_GM", gain: .8 })
           ]);
         }
-        await resumeRequest;
+        if (ctx.state !== "running") await ctx.resume();
         if (ctx.state !== "running") throw new Error("AudioContext is not running");
       }
 
