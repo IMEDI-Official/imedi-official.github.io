@@ -1591,7 +1591,9 @@
       }
 
       button.addEventListener("click", () => {
-        if (on || startPromise) stop();
+        // A pending autoplay attempt is not playback. A user tap must unlock/resume it,
+        // not cancel the in-flight SoundFont loading promise.
+        if (on) stop();
         else start(true);
       });
 
