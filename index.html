@@ -1494,6 +1494,7 @@
 
       let ctx = null, bells = null, piano = null, on = false;
       let timer = null, startPromise = null, retryTimer = null, retryCount = 0;
+      const activeSources = new Set();
       let userPaused = false;
       const melody = [[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1],[74,1],[76,4],[77,1],[77,1],[77,1],[77,1],[77,1],[76,1],[76,1],[76,1],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2]];
       const chords = [[55,59,62],[50,54,57],[52,55,59],[48,52,55]];
@@ -1526,6 +1527,24 @@
         if (ctx.state !== "running") throw new Error("AudioContext is not running");
       }
 
+      function playNote(instrument, note, when, options) {
+        const source = instrument.play(note, when, options);
+        // Soundfont-player returns the scheduled AudioBufferSourceNode. Keep
+        // references so Stop can cancel notes that have not started yet too.
+        if (source && typeof source.stop === "function") {
+          activeSources.add(source);
+          source.addEventListener("ended", () => activeSources.delete(source), { once: true });
+        }
+        return source;
+      }
+
+      function stopScheduledNotes() {
+        for (const source of activeSources) {
+          try { source.stop(); } catch (_) {}
+        }
+        activeSources.clear();
+      }
+
       function playCycle() {
         // Keep exactly one melody loop alive. Several browser lifecycle events
         // can fire together when a suspended mobile AudioContext resumes.
@@ -1534,12 +1553,12 @@
         const startAt = ctx.currentTime + .15;
         let cursor = 0;
         for (const [note, beat] of melody) {
-          bells.play(note, startAt + cursor * .25, { duration: Math.max(.18, beat * .22), gain: .72 });
+          playNote(bells, note, startAt + cursor * .25, { duration: Math.max(.18, beat * .22), gain: .72 });
           cursor += beat;
         }
         let chordTime = 0;
         for (const chord of chords) {
-          for (const note of chord) piano.play(note, startAt + chordTime, { duration: 1.85, gain: .19 });
+          for (const note of chord) playNote(piano, note, startAt + chordTime, { duration: 1.85, gain: .19 });
           chordTime += 2;
         }
         timer = window.setTimeout(() => {
@@ -1600,6 +1619,9 @@
         timer = null;
         if (retryTimer !== null) window.clearTimeout(retryTimer);
         retryTimer = null;
+        // Cancel every already-scheduled bell/piano note before suspending.
+        // Otherwise those old notes can resume together with the next playback.
+        stopScheduledNotes();
         if (ctx && ctx.state !== "closed") ctx.suspend().catch(() => {});
         paint(false);
       }
