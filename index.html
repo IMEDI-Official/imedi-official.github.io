@@ -38,11 +38,43 @@
       gap: 18px;
     }
 
+    .brand-stack {
+      display: flex;
+      flex: 0 0 auto;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 7px;
+    }
     .brand {
       font-weight: 900;
       letter-spacing: .22em;
       color: var(--gold2);
       font-size: 1.15rem;
+    }
+    .header-buy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 13px;
+      border: 1px solid #f3cf69;
+      border-radius: 999px;
+      color: #1b1304;
+      background: linear-gradient(120deg, #f7d66c, #bd7c16);
+      box-shadow: 0 3px 14px #d99a2738;
+      font-size: .78rem;
+      font-weight: 900;
+      letter-spacing: .045em;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .header-buy:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 18px #d99a2755;
+    }
+    .header-buy:focus-visible {
+      outline: 2px solid var(--gold2);
+      outline-offset: 3px;
     }
 
     nav {
@@ -461,7 +493,10 @@
   <canvas id="imedi-snow" aria-hidden="true"></canvas>
 
   <header class="wrap">
-    <a class="brand" href="#home">IMEDI</a>
+    <div class="brand-stack">
+      <a class="brand" href="#home">IMEDI</a>
+      <a class="header-buy" href="https://www.mintme.com/token/IMEDI/BNB/trade" target="_blank" rel="noopener noreferrer" data-i18n="КУПИТЬ IMEDI">BUY IMEDI NOW</a>
+    </div>
 
     <nav aria-label="Основная навигация">
       <a href="#about" data-i18n="О проекте">О проекте</a>
