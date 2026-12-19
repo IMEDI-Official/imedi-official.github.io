@@ -1613,13 +1613,6 @@
         const button = target && target.closest ? target.closest(".language-switch [data-lang]") : null;
         if (!button) return;
         setLanguage(button.dataset.lang);
-        "Листинг IMEDI на бирже": "LISTADO DE IMEDI EN EL EXCHANGE",
-        "ОДОБРЕНО": "APROBADO",
-        "ДЕПОЗИТ ДОСТУПЕН": "DEPÓSITO ACTIVO",
-        "ВЫВОД ДОСТУПЕН": "RETIRO ACTIVO",
-        "ТОРГОВЛЯ ДОСТУПНА": "COMERCIO ACTIVO",
-        "КУПИТЬ IMEDI": "COMPRAR IMEDI AHORA",
-        "IMEDI is officially available on MintMe": "IMEDI ya está oficialmente disponible en MintMe",
       };
       languageButtons.forEach((button) => {
         button.addEventListener("click", (event) => {
