@@ -139,6 +139,8 @@
     .btn { display: inline-block; padding: 13px 20px; border-radius: 999px; border: 1px solid #d9a93d; font-weight: 750; }
     .btn.primary { color: #1b1304; background: linear-gradient(120deg, #f7d66c, #bd7c16); border: 0; }
     .btn.secondary { color: var(--gold2); }
+    .btn.buy { color: #082012; background: linear-gradient(115deg, #9af4b6, #35c879); border: 1px solid #9af4b6; box-shadow: 0 0 20px #35d77c33; }
+    .btn.buy:hover { transform: translateY(-2px); box-shadow: 0 0 28px #35d77c66; }
 
     section { padding: 72px 0; border-top: 1px solid #f0c45b20; }
     h2 { color: var(--gold2); font-size: clamp(1.8rem, 4vw, 3rem); margin: 0 0 16px; }
@@ -493,6 +495,7 @@
         <div class="actions">
           <a class="btn primary" href="#about" data-i18n="Узнать о проекте">Узнать о проекте</a>
           <a class="btn secondary" href="#token" data-i18n="Параметры токена">Параметры токена</a>
+          <a class="btn buy" href="#buy-imedi" data-i18n="Купить IMEDI за BNB">Купить IMEDI за BNB</a>
         </div>
       </div>
       <div class="hero-visual">
@@ -505,7 +508,7 @@
 
 
     
-    <section class="listing-banner-section" aria-label="IMEDI exchange listing">
+    <section class="listing-banner-section" id="buy-imedi" aria-label="IMEDI exchange listing">
       <div class="wrap">
         <div class="listing-banner">
           <div class="listing-banner-top">
@@ -947,6 +950,7 @@
         "Цифровой проект": "Digital project",
         "Надежда, единство и стремление к безопасному будущему. IMEDI — проект, который объединяет людей вокруг идеи доверия, развития и новых цифровых возможностей.": "Hope, unity, and a commitment to a safer future. IMEDI is a project that brings people together around trust, progress, and new digital opportunities.",
         "Узнать о проекте": "Discover the project",
+        "Купить IMEDI за BNB": "Buy IMEDI with BNB",
         "Параметры токена": "Token details",
         "Идея IMEDI": "The idea behind IMEDI",
         "Надежда. Единство. Будущее.": "Hope. Unity. Future.",
@@ -1059,6 +1063,7 @@
       };
 
       const georgianTranslations = {
+        "Купить IMEDI за BNB": "იყიდეთ IMEDI BNB-ით",
         "Заявка на листинг в KCEX отправлена": "KCEX-ზე ლისტინგის განაცხადი გაგზავნილია",
         "Заявка успешно подана — ожидаем ответ": "განაცხადი წარმატებით გაიგზავნა — პასუხს ველოდებით",
         "18 декабря 2026": "18 დეკემბერი, 2026",
@@ -1220,6 +1225,7 @@
       });
 
       const chineseTranslations = {
+        "Купить IMEDI за BNB": "使用 BNB 购买 IMEDI",
         "Заявка на листинг в KCEX отправлена": "已提交 KCEX 上币申请",
         "Заявка успешно подана — ожидаем ответ": "申请已成功提交 — 等待回复",
         "18 декабря 2026": "2026年12月18日",
@@ -1389,6 +1395,7 @@
       };
 
       const spanishTranslations = {
+        "Купить IMEDI за BNB":"Comprar IMEDI con BNB",
         "Заявка на листинг в KCEX отправлена":"Solicitud de listado en KCEX enviada",
         "Заявка успешно подана — ожидаем ответ":"Solicitud enviada correctamente — esperamos respuesta",
         "18 декабря 2026":"18 de diciembre de 2026",
