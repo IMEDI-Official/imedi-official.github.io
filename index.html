@@ -142,6 +142,12 @@
     .btn.buy { color: #082012; background: linear-gradient(115deg, #9af4b6, #35c879); border: 1px solid #9af4b6; box-shadow: 0 0 20px #35d77c33; }
     .btn.buy:hover { transform: translateY(-2px); box-shadow: 0 0 28px #35d77c66; }
 
+    /* Keep Russian hero actions on one row on desktop without changing other languages. */
+    @media (min-width: 761px) {
+      html[lang="ru"] .hero .actions { flex-wrap: nowrap; gap: 8px; }
+      html[lang="ru"] .hero .actions .btn { padding-left: 10px; padding-right: 10px; white-space: nowrap; }
+    }
+
     section { padding: 72px 0; border-top: 1px solid #f0c45b20; }
     h2 { color: var(--gold2); font-size: clamp(1.8rem, 4vw, 3rem); margin: 0 0 16px; }
     .section-intro { color: var(--muted); max-width: 720px; }
