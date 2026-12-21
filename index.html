@@ -237,6 +237,19 @@
       line-height: 1.35;
       margin: 0 0 15px;
     }
+    .news-title-featured {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+    .news-featured-star {
+      width: 19px;
+      height: 19px;
+      flex: 0 0 19px;
+      margin-top: .12em;
+      color: var(--gold);
+      filter: drop-shadow(0 0 5px #d6a63a55);
+    }
     .news-meta {
       display: flex;
       flex-wrap: wrap;
@@ -553,7 +566,13 @@
 
         <div class="news-grid">
           <article class="panel news-panel">
-            <h3 class="news-title" data-i18n="SixBit: официальный контакт подтверждён">SixBit: официальный контакт подтверждён</h3>
+            <h3 class="news-title news-title-featured">
+              <svg class="news-featured-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 2.5 14.9 9.1 21.5 12 14.9 14.9 12 21.5 9.1 14.9 2.5 12 9.1 9.1Z" fill="currentColor"/>
+                <path d="M19 2.5v4M17 4.5h4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+              <span data-i18n="SixBit: официальный контакт подтверждён">SixBit: официальный контакт подтверждён</span>
+            </h3>
             <div class="news-meta">
               <span class="news-status" data-i18n="Запрос представителю отправлен — ожидаем ответ">Запрос представителю отправлен — ожидаем ответ</span>
               <time class="news-date" datetime="2026-12-21" data-i18n="21 декабря 2026">21 декабря 2026</time>
