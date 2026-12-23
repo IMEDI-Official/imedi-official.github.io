@@ -231,12 +231,24 @@
       display: flex;
       flex-direction: column;
     }
-    .news-title[data-i18n="Результат предварительной оценки KCEX"]::after {
-      content: " ●";
-      color: #dc2626;
-      font-size: 0.8em;
-      white-space: nowrap;
+    .kcex-rejection-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 9px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(220, 38, 38, 0.12);
+      color: #ef4444;
+      font-size: 0.72em;
+      font-weight: 700;
       vertical-align: middle;
+      white-space: nowrap;
+    }
+    .kcex-rejection-badge::before {
+      content: "●";
+      color: #ef4444;
+      font-size: 0.85em;
     }
     .news-title {
       color: var(--gold2);
@@ -593,7 +605,7 @@
           
 
           <article class="panel news-panel">
-            <h3 class="news-title" data-i18n="Результат предварительной оценки KCEX">Результат предварительной оценки KCEX</h3>
+            <h3 class="news-title"><span data-i18n="Результат предварительной оценки KCEX">Результат предварительной оценки KCEX</span><span class="kcex-rejection-badge" data-i18n="Отказ">Отказ</span></h3>
             <div class="news-meta">
               <span class="news-status" data-i18n="Предварительная оценка не пройдена">Предварительная оценка не пройдена</span>
               <time class="news-date" datetime="2026-12-18" data-i18n="18 декабря 2026">18 декабря 2026</time>
@@ -946,6 +958,7 @@
         "Подача заявки не означает одобрение листинга или гарантию начала торгов. Решение остаётся за SixBit.": "Submitting an application does not mean the listing has been approved or that trading is guaranteed. The decision rests with SixBit.",
         "Одобренные листинги": "Approved Listings",
         "Результат предварительной оценки KCEX": "KCEX preliminary evaluation result",
+        "Отказ": "Rejected",
         "Предварительная оценка не пройдена": "Preliminary evaluation not passed",
         "18 декабря 2026": "18 December 2026",
         "Команда проекта IMEDI подала заявку на рассмотрение возможности листинга токена на криптовалютной бирже KCEX.": "The IMEDI team submitted an application for the token to be considered for listing on the KCEX cryptocurrency exchange.",
@@ -1132,6 +1145,7 @@
         "Одобренные листинги": "დამტკიცებული ლისტინგები",
         "Купить IMEDI за BNB": "იყიდეთ IMEDI BNB-ით",
         "Результат предварительной оценки KCEX": "KCEX-ის წინასწარი შეფასების შედეგი",
+        "Отказ": "უარი",
         "Предварительная оценка не пройдена": "წინასწარი შეფასება ვერ გაიარა",
         "18 декабря 2026": "18 დეკემბერი, 2026",
         "Команда проекта IMEDI подала заявку на рассмотрение возможности листинга токена на криптовалютной бирже KCEX.": "IMEDI-ის გუნდმა KCEX კრიპტობირჟაზე ტოკენის ლისტინგის განხილვის განაცხადი გაგზავნა.",
@@ -1306,6 +1320,7 @@
         "Одобренные листинги": "已获批准的上币项目",
         "Купить IMEDI за BNB": "使用 BNB 购买 IMEDI",
         "Результат предварительной оценки KCEX": "KCEX 初步评估结果",
+        "Отказ": "拒绝",
         "Предварительная оценка не пройдена": "未通过初步评估",
         "18 декабря 2026": "2026年12月18日",
         "Команда проекта IMEDI подала заявку на рассмотрение возможности листинга токена на криптовалютной бирже KCEX.": "IMEDI 团队已提交申请，请求审核代币在 KCEX 加密货币交易所上线的可能性。",
@@ -1488,6 +1503,7 @@
         "Одобренные листинги":"Listados aprobados",
         "Купить IMEDI за BNB":"Comprar IMEDI con BNB",
         "Результат предварительной оценки KCEX":"Resultado de la evaluación preliminar de KCEX",
+        "Отказ":"Rechazado",
         "Предварительная оценка не пройдена":"No se ha superado la evaluación preliminar",
         "18 декабря 2026":"18 de diciembre de 2026",
         "Команда проекта IMEDI подала заявку на рассмотрение возможности листинга токена на криптовалютной бирже KCEX.":"El equipo de IMEDI ha enviado una solicitud para que se considere el listado del token en el exchange KCEX.",
