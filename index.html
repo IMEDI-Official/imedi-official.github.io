@@ -496,13 +496,57 @@
       .listing-banner-status { padding:10px; }
     }
 
+
+    .brand-stack { display:flex; flex:0 0 auto; flex-direction:column; align-items:flex-start; gap:3px; }
+    .brand-info-link {
+      color:var(--gold); font-size:.68rem; line-height:1.2; font-weight:850;
+      letter-spacing:.045em; white-space:nowrap; text-shadow:0 0 12px #d9952730;
+      transition:color .18s ease, text-shadow .18s ease;
+    }
+    .brand-info-link:hover { color:var(--gold2); text-shadow:0 0 16px #f8c94c66; }
+    .information-platforms-section { padding:48px 0 54px; }
+    .information-platforms-heading { margin:0 0 10px; text-align:center; font-size:clamp(1.45rem,3vw,2.1rem); font-weight:900; letter-spacing:.075em; text-transform:uppercase; }
+    .information-platforms-intro { margin:0 auto 25px; max-width:720px; text-align:center; color:var(--muted); }
+    .information-platforms-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .info-platform-card {
+      display:flex; align-items:center; gap:14px; min-width:0; min-height:112px; padding:18px;
+      border:1px solid #d6a63a66; border-radius:17px;
+      background:linear-gradient(145deg,#21190cbd,#0c0b09ed);
+      box-shadow:inset 0 0 22px #f8c94c08, 0 12px 30px #0005;
+      transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+    }
+    a.info-platform-card:hover { transform:translateY(-3px); border-color:#f8c94c; box-shadow:0 0 24px #d9952730,0 14px 32px #0007; }
+    .info-platform-logo {
+      display:grid; place-items:center; flex:0 0 54px; width:54px; height:54px; overflow:hidden;
+      border:1px solid #d6a63a55; border-radius:13px; background:#090a09;
+    }
+    .info-platform-logo img { display:block; width:100%; height:100%; padding:5px; object-fit:contain; }
+    .info-platform-copy { display:flex; flex:1 1 auto; min-width:0; flex-direction:column; align-items:flex-start; gap:5px; }
+    .info-platform-name { color:var(--gold2); font-size:1.02rem; font-weight:850; line-height:1.2; }
+    .info-platform-status { display:inline-flex; align-items:center; gap:6px; padding:4px 9px; border-radius:999px; font-size:.68rem; line-height:1.25; font-weight:900; letter-spacing:.055em; }
+    .info-platform-status.listed { color:#a5ffc8; border:1px solid #58cf8a88; background:#17683a44; }
+    .info-platform-status.pending { color:#f2d98c; border:1px solid #d6a63a88; background:#6b4c1838; font-size:.65rem; letter-spacing:.015em; }
+    .info-platform-status.review { color:#ffd18a; border:1px solid #d68a3a88; background:#713b1638; }
+    .info-platform-detail { color:#c8bea9; font-size:.78rem; line-height:1.35; }
+    .info-platform-arrow { color:var(--gold); font-size:1.25rem; margin-left:auto; }
+    @media(max-width:800px) { .information-platforms-grid { grid-template-columns:1fr; } }
+    @media(max-width:760px) {
+      .brand-stack { margin-bottom:2px; }
+      .brand-info-link { font-size:.72rem; }
+      .information-platforms-section { padding:34px 0 40px; }
+      .info-platform-card { min-height:96px; padding:15px; }
+    }
+
 </style>
 </head>
 <body>
   <canvas id="imedi-snow" aria-hidden="true"></canvas>
 
   <header class="wrap">
-    <a class="brand" href="#home">IMEDI</a>
+    <div class="brand-stack">
+      <a class="brand" href="#home">IMEDI</a>
+      <a class="brand-info-link" href="#information-platforms" data-i18n="Информационные площадки">Информационные площадки</a>
+    </div>
 
     <nav aria-label="Основная навигация">
       <a href="#about" data-i18n="О проекте">О проекте</a>
@@ -575,6 +619,41 @@
             <div class="listing-allocation-note" data-i18n="Количество токенов, размещённых на MintMe, не является объёмом совершённых торгов.">Tokens deposited on MintMe — not completed trading volume.</div>
           </div>
           <a class="listing-banner-cta" href="https://www.mintme.com/token/IMEDI/BNB/trade" target="_blank" rel="noopener noreferrer" data-i18n="КУПИТЬ IMEDI">BUY IMEDI NOW</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="information-platforms-section" id="information-platforms" aria-labelledby="information-platforms-heading">
+      <div class="wrap">
+        <h2 class="information-platforms-heading" id="information-platforms-heading" data-i18n="Информационные площадки">CRYPTO INFORMATION PLATFORMS</h2>
+        <p class="information-platforms-intro" data-i18n="Криптоинформационные площадки, на которых опубликована информация об IMEDI.">Official information platforms featuring IMEDI.</p>
+        <div class="information-platforms-grid">
+          <a class="info-platform-card" href="https://apps.cadinu.io/r/IMEDI_Token" target="_blank" rel="noopener noreferrer" aria-label="CADINUdex — IMEDI">
+            <span class="info-platform-logo"><img src="https://apps.cadinu.io/favicon.ico" alt="CADINUdex logo" loading="lazy"></span>
+            <span class="info-platform-copy">
+              <span class="info-platform-name">CADINUdex</span>
+              <span class="info-platform-status listed">● LISTED</span>
+              <span class="info-platform-detail" data-i18n="Обновление информации ожидается">Information update pending</span>
+            </span>
+            <span class="info-platform-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="info-platform-card" href="https://coinranking.com/coin/j8FoNU2Xj+imedi-imedi" target="_blank" rel="noopener noreferrer" aria-label="CoinRanking — IMEDI">
+            <span class="info-platform-logo"><img src="https://coinranking.com/favicon.ico" alt="CoinRanking logo" loading="lazy"></span>
+            <span class="info-platform-copy">
+              <span class="info-platform-name">CoinRanking</span>
+              <span class="info-platform-status listed">● LISTED</span>
+              <span class="info-platform-detail" data-i18n="Предварительный просмотр · обновление данных ожидается">PREVIEW · DATA UPDATE PENDING</span>
+            </span>
+            <span class="info-platform-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="info-platform-card" aria-label="CoinMarketCap — under review">
+            <span class="info-platform-logo"><img src="https://coinmarketcap.com/favicon.ico" alt="CoinMarketCap logo" loading="lazy"></span>
+            <span class="info-platform-copy">
+              <span class="info-platform-name">CoinMarketCap</span>
+              <span class="info-platform-status review" data-i18n="Заявка на рассмотрении">UNDER REVIEW</span>
+              <span class="info-platform-detail" data-i18n="Публичная страница IMEDI пока не опубликована.">IMEDI public page is not available yet.</span>
+            </span>
+          </div>
         </div>
       </div>
     </section>
@@ -956,6 +1035,12 @@
         "Служба поддержки SixBit подтвердила, что официальный представитель по вопросам листинга — CMO SixBit.": "SixBit Support confirmed that its CMO is the authorised contact for listing enquiries.",
         "Команда IMEDI направила представителю запрос о требованиях к листингу, процедуре рассмотрения, сроках и возможных расходах. Ответ пока ожидается.": "The IMEDI team sent the representative an enquiry about listing requirements, the review process, timelines and possible costs. A reply is pending.",
         "Подача заявки не означает одобрение листинга или гарантию начала торгов. Решение остаётся за SixBit.": "Submitting an application does not mean the listing has been approved or that trading is guaranteed. The decision rests with SixBit.",
+        "Информационные площадки": "Information Platforms",
+        "Криптоинформационные площадки, на которых опубликована информация об IMEDI.": "Crypto information platforms featuring IMEDI.",
+        "Обновление информации ожидается": "Information update pending",
+        "Предварительный просмотр · обновление данных ожидается": "PREVIEW · DATA UPDATE PENDING",
+        "Заявка на рассмотрении": "UNDER REVIEW",
+        "Публичная страница IMEDI пока не опубликована.": "IMEDI public page is not available yet.",
         "Одобренные листинги": "Approved Listings",
         "Результат предварительной оценки KCEX": "KCEX preliminary evaluation result",
         "Отказ": "Rejected",
@@ -1142,6 +1227,12 @@
         "Служба поддержки SixBit подтвердила, что официальный представитель по вопросам листинга — CMO SixBit.": "SixBit-ის მხარდაჭერის სამსახურმა დაადასტურა, რომ ლისტინგის საკითხებზე უფლებამოსილი საკონტაქტო პირი მისი CMO-ა.",
         "Команда IMEDI направила представителю запрос о требованиях к листингу, процедуре рассмотрения, сроках и возможных расходах. Ответ пока ожидается.": "IMEDI-ის გუნდმა წარმომადგენელს გაუგზავნა შეკითხვა ლისტინგის მოთხოვნების, განხილვის პროცესის, ვადებისა და შესაძლო ხარჯების შესახებ. პასუხს ველოდებით.",
         "Подача заявки не означает одобрение листинга или гарантию начала торгов. Решение остаётся за SixBit.": "განაცხადის გაგზავნა არ ნიშნავს ლისტინგის დამტკიცებას ან ვაჭრობის დაწყების გარანტიას. გადაწყვეტილებას SixBit იღებს.",
+        "Информационные площадки": "საინფორმაციო პლატფორმები",
+        "Криптоинформационные площадки, на которых опубликована информация об IMEDI.": "კრიპტოინფორმაციული პლატფორმები, რომლებზეც IMEDI-ის შესახებ ინფორმაციაა გამოქვეყნებული.",
+        "Обновление информации ожидается": "ინფორმაციის განახლება მოსალოდნელია",
+        "Предварительный просмотр · обновление данных ожидается": "PREVIEW · მონაცემების განახლება მოსალოდნელია",
+        "Заявка на рассмотрении": "განაცხადი განხილვის პროცესშია",
+        "Публичная страница IMEDI пока не опубликована.": "IMEDI-ის საჯარო გვერდი ჯერ არ გამოქვეყნებულა.",
         "Одобренные листинги": "დამტკიცებული ლისტინგები",
         "Купить IMEDI за BNB": "იყიდეთ IMEDI BNB-ით",
         "Результат предварительной оценки KCEX": "KCEX-ის წინასწარი შეფასების შედეგი",
@@ -1317,6 +1408,12 @@
         "Служба поддержки SixBit подтвердила, что официальный представитель по вопросам листинга — CMO SixBit.": "SixBit 客服已确认，其首席营销官（CMO）是负责上币咨询的授权联系人。",
         "Команда IMEDI направила представителю запрос о требованиях к листингу, процедуре рассмотрения, сроках и возможных расходах. Ответ пока ожидается.": "IMEDI 团队已向该代表咨询上币要求、审核流程、预计时间及可能费用，目前正在等待回复。",
         "Подача заявки не означает одобрение листинга или гарантию начала торгов. Решение остаётся за SixBit.": "提交申请并不代表上币已获批准，也不保证交易一定开始。最终决定由 SixBit 作出。",
+        "Информационные площадки": "信息平台",
+        "Криптоинформационные площадки, на которых опубликована информация об IMEDI.": "已发布 IMEDI 信息的加密货币资讯平台。",
+        "Обновление информации ожидается": "信息更新待处理",
+        "Предварительный просмотр · обновление данных ожидается": "预览模式 · 数据更新待处理",
+        "Заявка на рассмотрении": "审核中",
+        "Публичная страница IMEDI пока не опубликована.": "IMEDI 的公开页面尚未发布。",
         "Одобренные листинги": "已获批准的上币项目",
         "Купить IMEDI за BNB": "使用 BNB 购买 IMEDI",
         "Результат предварительной оценки KCEX": "KCEX 初步评估结果",
@@ -1500,6 +1597,12 @@
         "Служба поддержки SixBit подтвердила, что официальный представитель по вопросам листинга — CMO SixBit.": "El soporte de SixBit confirmó que su CMO es el contacto autorizado para consultas sobre listados.",
         "Команда IMEDI направила представителю запрос о требованиях к листингу, процедуре рассмотрения, сроках и возможных расходах. Ответ пока ожидается.": "El equipo de IMEDI envió al representante una consulta sobre los requisitos de listado, el proceso de revisión, los plazos y los posibles costes. Estamos a la espera de respuesta.",
         "Подача заявки не означает одобрение листинга или гарантию начала торгов. Решение остаётся за SixBit.":"Enviar una solicitud no significa que el listado esté aprobado ni garantiza el inicio de la negociación. La decisión corresponde a SixBit.",
+        "Информационные площадки":"Plataformas informativas",
+        "Криптоинформационные площадки, на которых опубликована информация об IMEDI.":"Plataformas de información cripto donde se ha publicado información sobre IMEDI.",
+        "Обновление информации ожидается":"Actualización de información pendiente",
+        "Предварительный просмотр · обновление данных ожидается":"VISTA PREVIA · ACTUALIZACIÓN DE DATOS PENDIENTE",
+        "Заявка на рассмотрении":"EN REVISIÓN",
+        "Публичная страница IMEDI пока не опубликована.":"La página pública de IMEDI aún no está publicada.",
         "Одобренные листинги":"Listados aprobados",
         "Купить IMEDI за BNB":"Comprar IMEDI con BNB",
         "Результат предварительной оценки KCEX":"Resultado de la evaluación preliminar de KCEX",
