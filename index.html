@@ -497,13 +497,6 @@
     }
 
 
-    .brand-stack { display:flex; flex:0 0 auto; flex-direction:column; align-items:flex-start; gap:3px; }
-    .brand-info-link {
-      color:var(--gold); font-size:.68rem; line-height:1.2; font-weight:850;
-      letter-spacing:.045em; white-space:nowrap; text-shadow:0 0 12px #d9952730;
-      transition:color .18s ease, text-shadow .18s ease;
-    }
-    .brand-info-link:hover { color:var(--gold2); text-shadow:0 0 16px #f8c94c66; }
     .information-platforms-section { padding:48px 0 54px; }
     .information-platforms-heading { margin:0 0 10px; text-align:center; font-size:clamp(1.45rem,3vw,2.1rem); font-weight:900; letter-spacing:.075em; text-transform:uppercase; }
     .information-platforms-intro { margin:0 auto 25px; max-width:720px; text-align:center; color:var(--muted); }
@@ -531,8 +524,6 @@
     .info-platform-arrow { color:var(--gold); font-size:1.25rem; margin-left:auto; }
     @media(max-width:800px) { .information-platforms-grid { grid-template-columns:1fr; } }
     @media(max-width:760px) {
-      .brand-stack { margin-bottom:2px; }
-      .brand-info-link { font-size:.72rem; }
       .information-platforms-section { padding:34px 0 40px; }
       .info-platform-card { min-height:96px; padding:15px; }
     }
@@ -543,10 +534,7 @@
   <canvas id="imedi-snow" aria-hidden="true"></canvas>
 
   <header class="wrap">
-    <div class="brand-stack">
-      <a class="brand" href="#home">IMEDI</a>
-      <a class="brand-info-link" href="#information-platforms" data-i18n="Информационные площадки">Информационные площадки</a>
-    </div>
+    <a class="brand" href="#home">IMEDI</a>
 
     <nav aria-label="Основная навигация">
       <a href="#about" data-i18n="О проекте">О проекте</a>
