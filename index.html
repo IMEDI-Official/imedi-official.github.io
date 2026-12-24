@@ -417,6 +417,38 @@
   .music-toggle:hover { transform: translateY(-2px); background: rgba(28, 40, 60, .96); }
   .music-toggle:focus-visible { outline: 2px solid #e7d4a5; outline-offset: 3px; }
 
+  /* Quiet floating shortcut to the information platforms section. */
+  .info-shortcut {
+    position: fixed;
+    left: 18px;
+    bottom: 22px;
+    z-index: 999;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid rgba(212, 183, 120, .48);
+    border-radius: 50%;
+    color: #e7d4a5;
+    background: rgba(15, 13, 10, .78);
+    box-shadow: 0 3px 14px rgba(0,0,0,.2);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    font: 700 20px/1 Georgia, serif;
+    cursor: pointer;
+    opacity: .84;
+    transition: opacity .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .info-shortcut:hover { opacity: 1; border-color: #d6a63a; transform: translateY(-2px); }
+  .info-shortcut:focus-visible { outline: 2px solid #e7d4a5; outline-offset: 3px; }
+  @media(max-width:600px) {
+    .info-shortcut { left: 12px; bottom: 16px; width: 38px; height: 38px; font-size: 19px; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .info-shortcut { transition: none; }
+  }
+
 
     /* Subtle festive snowfall overlay; does not affect page layout or controls. */
     #imedi-snow {
@@ -1008,6 +1040,8 @@
       </div>
     </div>
   </footer>
+
+  <button class="info-shortcut" id="infoPlatformsShortcut" type="button" aria-label="Go to information platforms" title="Information platforms">ⓘ</button>
 
   <button class="music-toggle" id="musicToggle" type="button" aria-label="Включить спокойную мелодию" title="Включить спокойную мелодию" aria-pressed="false">♫</button>
 
@@ -1842,6 +1876,21 @@
   </script>
 
   <script src="https://cdn.jsdelivr.net/npm/soundfont-player@0.12.0/dist/soundfont-player.min.js"></script>
+  <script>
+    // Small, fixed shortcut: scrolls to the information platforms without covering page content.
+    (() => {
+      const shortcut = document.getElementById("infoPlatformsShortcut");
+      const section = document.getElementById("information-platforms");
+      if (!shortcut || !section) return;
+      shortcut.addEventListener("click", () => {
+        section.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          block: "start"
+        });
+      });
+    })();
+  </script>
+
   <script>
     // IMEDI music player: reliable startup retries, original melody, and manual stop.
     (() => {
