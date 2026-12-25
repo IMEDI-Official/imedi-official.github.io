@@ -59,7 +59,18 @@
     nav a { white-space: nowrap; line-height: 1.35; }
     nav a:hover, .explorer-link:hover { color: var(--gold2); }
 
-    /* Keep the Georgian navigation aligned with the other language versions. */
+    /* Keep Georgian menu labels on the same visual baseline as other languages. */
+    html[lang="ka"] nav {
+      font-family: "Noto Sans Georgian", "DejaVu Sans", system-ui, sans-serif;
+      align-items: center;
+    }
+    html[lang="ka"] nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 1.35em;
+      line-height: 1.35;
+      padding-block: .04em;
+    }
 
     .language-switch {
       display: flex;
