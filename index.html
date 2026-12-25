@@ -73,15 +73,26 @@
       white-space: nowrap;
     }
     @media (min-width: 761px) {
+      html[lang="ka"] header {
+        gap: 12px;
+      }
       html[lang="ka"] nav {
         flex-wrap: nowrap;
         justify-content: space-between;
-        column-gap: clamp(5px, .45vw, 8px);
+        column-gap: clamp(3px, .3vw, 5px);
         row-gap: 0;
-        font-size: clamp(.66rem, .70vw, .72rem);
+        font-size: clamp(.70rem, .74vw, .76rem);
       }
       html[lang="ka"] nav a {
         flex: 0 0 auto;
+      }
+      html[lang="ka"] .language-switch {
+        gap: 4px;
+      }
+      html[lang="ka"] .language-switch button {
+        padding-left: 8px;
+        padding-right: 8px;
+        font-size: .78rem;
       }
     }
 
