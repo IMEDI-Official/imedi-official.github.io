@@ -59,7 +59,7 @@
     nav a { white-space: nowrap; line-height: 1.35; }
     nav a:hover, .explorer-link:hover { color: var(--gold2); }
 
-    /* Georgian labels are longer: keep the desktop navigation on one centered row. */
+    /* Georgian labels stay on one row; use weight rather than extra letter spacing. */
     html[lang="ka"] nav {
       font-family: "Noto Sans Georgian", "DejaVu Sans", system-ui, sans-serif;
       align-items: center;
@@ -74,26 +74,33 @@
     }
     @media (min-width: 761px) {
       html[lang="ka"] header {
-        gap: 6px;
+        gap: 12px;
       }
       html[lang="ka"] nav {
+        flex: 1 1 0;
+        min-width: 0;
         flex-wrap: nowrap;
         justify-content: space-between;
-        column-gap: clamp(1px, .18vw, 3px);
+        column-gap: clamp(2px, .24vw, 4px);
         row-gap: 0;
-        font-size: clamp(.80rem, .84vw, .86rem);
-        letter-spacing: -.015em;
+        font-size: clamp(.66rem, .70vw, .72rem);
+        font-weight: 700;
+        letter-spacing: normal;
       }
       html[lang="ka"] nav a {
         flex: 0 0 auto;
+        font-weight: 700;
       }
       html[lang="ka"] .language-switch {
-        gap: 2px;
+        flex: 0 0 auto;
+        flex-wrap: nowrap;
+        gap: 5px;
+        margin-left: auto;
       }
       html[lang="ka"] .language-switch button {
-        padding-left: 6px;
-        padding-right: 6px;
-        font-size: .75rem;
+        flex: 0 0 auto;
+        padding: 7px 11px;
+        font-size: .82rem;
       }
     }
 
