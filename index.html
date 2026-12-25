@@ -59,7 +59,7 @@
     nav a { white-space: nowrap; line-height: 1.35; }
     nav a:hover, .explorer-link:hover { color: var(--gold2); }
 
-    /* Keep Georgian menu labels on the same visual baseline as other languages. */
+    /* Georgian labels are longer: keep the desktop navigation on one centered row. */
     html[lang="ka"] nav {
       font-family: "Noto Sans Georgian", "DejaVu Sans", system-ui, sans-serif;
       align-items: center;
@@ -68,8 +68,21 @@
       display: inline-flex;
       align-items: center;
       min-height: 1.35em;
-      line-height: 1.35;
-      padding-block: .04em;
+      line-height: 1.2;
+      padding-block: 0;
+      white-space: nowrap;
+    }
+    @media (min-width: 761px) {
+      html[lang="ka"] nav {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        column-gap: clamp(5px, .45vw, 8px);
+        row-gap: 0;
+        font-size: clamp(.66rem, .70vw, .72rem);
+      }
+      html[lang="ka"] nav a {
+        flex: 0 0 auto;
+      }
     }
 
     .language-switch {
