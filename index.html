@@ -271,6 +271,26 @@
       display: flex;
       flex-direction: column;
     }
+    .news-panel.news-panel-sixbit {
+      animation: sixbit-frame-glow 3.4s ease-in-out infinite;
+    }
+    @keyframes sixbit-frame-glow {
+      0%, 100% {
+        border-color: #b98d35aa;
+        box-shadow: 0 0 5px #c99a3833, inset 0 0 8px #c99a3808;
+      }
+      50% {
+        border-color: #f0ca68;
+        box-shadow: 0 0 10px #e6b94f88, 0 0 22px #d6a63a55, inset 0 0 14px #d6a63a18;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .news-panel.news-panel-sixbit {
+        animation: none;
+        border-color: #d6a63acc;
+        box-shadow: 0 0 8px #d6a63a55;
+      }
+    }
     .kcex-rejection-badge {
       display: inline-flex;
       align-items: center;
@@ -744,7 +764,7 @@
         <h2 data-i18n="Новости проекта">Новости проекта</h2>
 
         <div class="news-grid">
-          <article class="panel news-panel">
+          <article class="panel news-panel news-panel-sixbit">
             <h3 class="news-title news-title-featured">
               <svg class="news-featured-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M12 2.5 14.9 9.1 21.5 12 14.9 14.9 12 21.5 9.1 14.9 2.5 12 9.1 9.1Z" fill="currentColor"/>
